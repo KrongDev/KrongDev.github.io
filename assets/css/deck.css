@@ -200,6 +200,7 @@ code {
 .card--soft { background: var(--paper-2); border-color: transparent; }
 .slide--night .card { background: var(--night-2); border-color: var(--night-line); }
 .slide--night .card p, .slide--night .card li { color: var(--night-ink-2); }
+.card p.note { font-size: 12px; color: var(--ink-3); }
 
 .bullets li {
   position: relative;
@@ -764,6 +765,13 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 }
 .slide--dalock .stat b { color: var(--ink); }
 .slide--dalock .stat b small { color: var(--accent); }
+
+/* 카드 안의 작은 지표 줄 */
+.kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.kpis div { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; background: #fff; }
+.kpis b { font-size: clamp(20px, 1.1vw + 0.6vh, 28px); letter-spacing: -0.03em; line-height: 1.15; color: var(--accent-ink); }
+.kpis span { font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+@media screen and (max-width: 520px) { .kpis { grid-auto-flow: row; } }
 
 .slide--dalock .patent { background: #fff; }
 .slide--dalock .patent__badge { font-family: var(--sans); border-radius: 12px; }
