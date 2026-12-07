@@ -1,103 +1,32 @@
-# GitHub Pages 블로그
+# KrongDev.github.io
 
-Figma UI 기반의 마크다운 블로그입니다.
+Geon Lee의 포트폴리오. https://krongdev.github.io
 
-## ✨ 주요 기능
+한 화면에 슬라이드 한 장씩, PPT처럼 아래로 넘기는 정적 페이지다. 빌드 도구와 의존성 없이 HTML · CSS · JS만 쓴다.
 
-- 📝 **마크다운 기반**: `_posts/` 폴더에 `.md` 파일만 작성
-- 🔍 **검색 기능**: 제목, 본문, 태그로 검색
-- 📂 **카테고리/태그**: 자동으로 분류 및 필터링
-- 🎨 **아름다운 UI**: Figma에서 디자인된 반응형 UI
-- 📤 **공유**: 네이티브 공유 API 지원
+## 구조
 
-## 🚀 빠른 시작
+```
+index.html            슬라이드 전부 (<section class="slide" data-title="…">)
+404.html              없는 주소 → 3초 뒤 첫 화면
+assets/css/deck.css   디자인 토큰, 슬라이드 레이아웃, 인쇄(PDF) 스타일
+assets/js/deck.js     점 목차, 진행 막대, 키보드 이동
+.github/workflows/    main에 push하면 GitHub Pages로 배포
+```
 
-### 1. 의존성 설치
+## 로컬에서 보기
 
 ```bash
-npm install
+python3 -m http.server 8000
+# http://localhost:8000
 ```
 
-### 2. 개발 서버 실행
+## 슬라이드 추가
 
-```bash
-npm run dev
-```
+`index.html`에 `<section class="slide" data-title="목차에 보일 이름">`을 넣는다. 번호, 점 목차, 진행 막대는 `deck.js`가 자동으로 채운다.
 
-브라우저에서 `http://localhost:5173` 접속
+## 조작
 
-### 3. 새 글 작성
-
-`_posts/` 폴더에 마크다운 파일 생성:
-
-```markdown
----
-title: "글 제목"
-date: "2025-10-08"
-category: "카테고리"
-tags: ["태그1", "태그2"]
-excerpt: "요약문"
-author: "작성자"
----
-
-# 본문 시작
-
-여기에 마크다운으로 작성...
-```
-
-### 4. 빌드 및 확인
-
-```bash
-npm run build:posts  # JSON 생성
-npm run dev          # 확인
-```
-
-## 📦 빌드 (배포용)
-
-```bash
-npm run build
-```
-
-`dist/` 폴더에 정적 파일이 생성됩니다.
-
-## 🛠 기술 스택
-
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-- gray-matter (Front Matter 파싱)
-- marked (마크다운 파서)
-
-## 📁 프로젝트 구조
-
-```
-├── _posts/              # 마크다운 글 저장
-├── public/data/         # 빌드된 posts.json
-├── scripts/             # 빌드 스크립트
-├── src/
-│   ├── components/      # React 컴포넌트
-│   ├── data/           # 데이터 로더
-│   └── types/          # TypeScript 타입
-└── package.json
-```
-
-## 🎯 NPM 스크립트
-
-- `npm run dev`: 개발 서버 실행
-- `npm run build:posts`: 마크다운 → JSON 변환
-- `npm run build`: 프로덕션 빌드
-- `npm run preview`: 빌드 결과 미리보기
-
-## 🌐 GitHub Pages 배포
-
-1. GitHub 저장소 생성
-2. `.github/workflows/deploy.yml` 설정
-3. GitHub Pages 활성화
-4. Push → 자동 배포
-
-## 👨‍💻 개발자
-
-Geon Lee
----
-
+- `↓` `Space` `PageDown` 다음 장, `↑` `Shift+Space` `PageUp` 이전 장, `Home` `End`
+- 브라우저 인쇄(⌘P / Ctrl+P) → PDF로 저장하면 슬라이드 한 장이 한 쪽이 된다.
+- 폭 760px 이하에서는 스냅을 끄고 일반 스크롤로 본다.
