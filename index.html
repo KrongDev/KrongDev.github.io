@@ -601,6 +601,105 @@
 </section>
 
 <!-- ============================================================
+     02 · 디지털 인벤토리 — 화면과 사용자 흐름
+     ============================================================ -->
+<section class="slide slide--dalock" data-title="인벤토리: 화면·흐름">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>디지털 인벤토리<span class="dl-sub">Product</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Screens &amp; user flow</p>
+      <h2 class="title" style="max-width:none">사진을 찍으면 분석은 뒤에서 돌고, 사용자는 <em>끝난 결과만 확인해 저장</em>합니다.</h2>
+      <p class="lead" style="max-width:none">분석이 분 단위로 걸리기 때문에 화면 흐름도 기다리지 않게 짰습니다. 촬영하면 바로 유닛 상세로 돌아가 "분석 중"이 표시되고, 분석이 끝나면 푸시를 받고 결과를 열어 고친 뒤 저장합니다.</p>
+    </div>
+    <div class="split reveal" style="align-items:center;grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
+      <div class="screens">
+        <figure><img src="assets/img/inv-cam.jpg" alt="촬영 화면: 물건이 화면 안에 전부 들어오게 촬영하라는 안내"><figcaption><i>1</i><b>촬영</b><span>물건이 화면에 다 들어오게</span></figcaption></figure>
+        <figure><img src="assets/img/inv-seg.jpg" alt="AI 물품 분석 화면: 사진 속 물품마다 영역이 표시되고 분류 이름이 붙는다"><figcaption><i>2</i><b>AI 분석</b><span>물품 영역을 찾아 잘라 냄</span></figcaption></figure>
+        <figure><img src="assets/img/inv-res.jpg" alt="AI 촬영 분석 결과 화면: 찾은 물품 목록과 저장 버튼"><figcaption><i>3</i><b>결과 확인</b><span>빼거나 고친 뒤 저장</span></figcaption></figure>
+        <figure><img src="assets/img/inv-list.jpg" alt="보관 물품 관리 화면: 분류별로 저장된 물품 목록"><figcaption><i>4</i><b>보관 물품 관리</b><span>분류별로 보기 · 이동</span></figcaption></figure>
+      </div>
+      <div class="stack" style="gap:12px">
+        <div class="diagram" role="img" aria-label="사용자 흐름: 내 보관함에서 유닛을 고르면 유닛 상세로 간다. 유닛 상세에서 물품을 촬영하면 바로 유닛 상세로 돌아오고, 업로드된 사진은 AI가 비동기로 분석해 끝나면 푸시로 알린다. 분석이 끝난 항목을 고르면 분석 결과에서 고쳐 저장하고, 유닛 상세에서 물품을 다른 유닛으로 옮길 수 있다">
+          <svg viewBox="0 0 470 312" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#989ba2"/></marker>
+              <marker id="arFA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2868ff"/></marker>
+            </defs>
+            <style>
+              .fb{fill:#fff;stroke:#e1e3e6;stroke-width:1.2}
+              .fbH{fill:#fff;stroke:#111;stroke-width:1.6}
+              .fbY{fill:#fff6db;stroke:#f5b301;stroke-width:1.2}
+              .fbB{fill:#e6eeff;stroke:#2868ff;stroke-width:1.2}
+              .fbP{fill:#f1ebff;stroke:#8b5cf6;stroke-width:1.2}
+              .ft{font-size:14px;font-weight:700;fill:#111;text-anchor:middle}
+              .fs{font-size:11.5px;fill:#6b6f78;text-anchor:middle}
+              .fm{font-size:11px;fill:#6b6f78;paint-order:stroke;stroke:#f3f4f5;stroke-width:4px;stroke-linejoin:round}
+              .fmA{font-size:11px;fill:#2868ff;font-weight:600;paint-order:stroke;stroke:#f3f4f5;stroke-width:4px;stroke-linejoin:round}
+              .fl{stroke:#989ba2;stroke-width:1.4;fill:none}
+              .flA{stroke:#2868ff;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+            </style>
+
+            <rect class="fb" x="0" y="134" width="92" height="56" rx="10"/>
+            <text class="ft" x="46" y="158">내 보관함</text>
+            <text class="fs" x="46" y="176">유닛 목록</text>
+
+            <rect class="fbH" x="150" y="128" width="150" height="68" rx="12"/>
+            <text class="ft" x="225" y="156">유닛 상세</text>
+            <text class="fs" x="225" y="175">보관 물품 · 분석 상태</text>
+
+            <rect class="fb" x="150" y="8" width="150" height="56" rx="10"/>
+            <text class="ft" x="225" y="32">물품 촬영</text>
+            <text class="fs" x="225" y="50">여러 장도 한 번에</text>
+
+            <rect class="fbY" x="352" y="8" width="118" height="56" rx="10"/>
+            <text class="ft" x="411" y="32">AI 분석</text>
+            <text class="fs" x="411" y="50">뒤에서 비동기로</text>
+
+            <rect class="fbB" x="150" y="254" width="150" height="56" rx="10"/>
+            <text class="ft" x="225" y="278">AI 분석 결과</text>
+            <text class="fs" x="225" y="296">빼거나 고쳐서 저장</text>
+
+            <rect class="fbP" x="352" y="254" width="118" height="56" rx="10"/>
+            <text class="ft" x="411" y="278">물품 이동</text>
+            <text class="fs" x="411" y="296">다른 유닛 · 미지정</text>
+
+            <path class="fl" d="M92 162 H148" marker-end="url(#arF)"/>
+            <text class="fm" x="121" y="154" text-anchor="middle">선택</text>
+
+            <path class="fl" d="M200 128 V66" marker-end="url(#arF)"/>
+            <text class="fm" x="193" y="101" text-anchor="end">촬영 추가</text>
+
+            <path class="fl" d="M250 64 V126" marker-end="url(#arF)"/>
+            <text class="fm" x="257" y="101">바로 복귀</text>
+
+            <path class="fl" d="M300 36 H350" marker-end="url(#arF)"/>
+            <text class="fm" x="325" y="28" text-anchor="middle">업로드</text>
+
+            <path class="flA" d="M411 64 V150 H302" marker-end="url(#arFA)"/>
+            <text class="fmA" x="356" y="143" text-anchor="middle">완료 푸시</text>
+
+            <path class="fl" d="M225 196 V252" marker-end="url(#arF)"/>
+            <text class="fm" x="232" y="229">완료 항목 선택</text>
+
+            <path class="fl" d="M150 282 H46 V192" marker-end="url(#arF)"/>
+            <text class="fm" x="98" y="275" text-anchor="middle">저장</text>
+
+            <path class="fl" d="M300 182 H390 V252" marker-end="url(#arF)"/>
+            <text class="fm" x="397" y="222">옮기기</text>
+          </svg>
+        </div>
+        <div class="states">
+          <span class="st">빈 상태</span><span class="ar">→</span>
+          <span class="st st--a">분석 중</span><span class="ar">→</span>
+          <span class="st st--ok">보관 완료</span>
+        </div>
+        <p class="note">유닛 상세는 물품이 없을 때, 분석 중일 때, 보관이 끝났을 때 화면이 다릅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      02 · 디지털 인벤토리 — 고민한 것
      ============================================================ -->
 <section class="slide slide--dalock" data-title="인벤토리: 고민한 것">
@@ -662,6 +761,98 @@
         </div>
         <p class="decision__why">개념을 2층(사물 → 분류)으로 나누고 수를 줄여 추론 시간을 약 <b>1/4</b>로 줄였습니다. 거칠어진 물품명은 사용자가 고칩니다.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 · 디지털 인벤토리 — 구조의 변화 (1차 설계 → 현재)
+     ============================================================ -->
+<section class="slide slide--dalock" data-title="인벤토리: 구조의 변화">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>디지털 인벤토리<span class="dl-sub">Architecture</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Before → after</p>
+      <h2 class="title" style="max-width:none">메시지 큐와 Inbox, 재처리 배치를 걷어 내고 <em>DB 하나로 같은 보장</em>을 얻었습니다.</h2>
+      <p class="lead" style="max-width:none">1차 설계는 메시지 큐로 분석 작업을 넘기고, 유실과 중복에 대비해 Inbox 테이블과 재처리 배치를 붙였습니다. 구현해 보니 큐 바인딩이 빠지면 메시지가 조용히 버려졌습니다. 작업 상태는 이미 사진 행에 있으니, 배포 전에 그 상태 컬럼을 작업 큐로 쓰는 구조로 바꿨습니다.</p>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <span class="label">1차 설계 · 메시지 큐 + Inbox <span class="muted">(빨간 점선 = 지금은 없는 부품)</span></span>
+        <div class="diagram">
+          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1차 설계: API 서버가 메시지 큐에 분석 작업을 발행하고, 분석 워커가 소비해 Inbox 테이블에 먼저 기록한 뒤 분석 서버를 호출한다. 재처리 API와 배치가 Inbox의 미처리 이벤트를 다시 실행한다">
+            <defs>
+              <marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#989ba2"/></marker>
+            </defs>
+            <style>
+              .eb{fill:#fff;stroke:#e1e3e6;stroke-width:1.2}
+              .ebA{fill:#e6eeff;stroke:#2868ff;stroke-width:1.2}
+              .ebX{fill:#fff5f5;stroke:#f2414f;stroke-width:1.4;stroke-dasharray:5 4}
+              .ebN{fill:#fff;stroke:none}
+              .et{font-size:14px;font-weight:700;fill:#111;text-anchor:middle}
+              .es{font-size:11.5px;fill:#6b6f78;text-anchor:middle}
+              .em{font-size:11px;fill:#6b6f78;paint-order:stroke;stroke:#f3f4f5;stroke-width:4px;stroke-linejoin:round}
+              .el{stroke:#989ba2;stroke-width:1.4;fill:none}
+            </style>
+            <rect class="eb" x="0" y="10" width="100" height="50" rx="10"/>
+            <text class="et" x="50" y="32">API 서버</text><text class="es" x="50" y="49">업로드 · 202</text>
+            <rect class="ebX" x="135" y="10" width="105" height="50" rx="10"/>
+            <text class="et" x="187" y="32">메시지 큐</text><text class="es" x="187" y="49">RabbitMQ</text>
+            <rect class="eb" x="275" y="10" width="105" height="50" rx="10"/>
+            <text class="et" x="327" y="32">분석 워커</text><text class="es" x="327" y="49">큐 리스너</text>
+            <rect class="eb" x="415" y="10" width="105" height="50" rx="10"/>
+            <text class="et" x="467" y="32">분석 서버</text><text class="es" x="467" y="49">물품 식별</text>
+            <rect class="eb" x="0" y="92" width="100" height="50" rx="10"/>
+            <text class="et" x="50" y="114">PostgreSQL</text><text class="es" x="50" y="131">사진 · 결과</text>
+            <rect class="ebX" x="275" y="92" width="105" height="50" rx="10"/>
+            <text class="et" x="327" y="114">Inbox 테이블</text><text class="es" x="327" y="131">먼저 기록 후 ack</text>
+            <rect class="ebX" x="415" y="92" width="105" height="50" rx="10"/>
+            <text class="et" x="467" y="114">재처리 배치</text><text class="es" x="467" y="131">미처리 재실행</text>
+            <path class="el" d="M100 35 H133" marker-end="url(#arE)"/>
+            <path class="el" d="M240 35 H273" marker-end="url(#arE)"/>
+            <path class="el" d="M380 35 H413" marker-end="url(#arE)"/>
+            <path class="el" d="M50 60 V90" marker-end="url(#arE)"/>
+            <path class="el" d="M327 60 V90" marker-end="url(#arE)"/>
+            <path class="el" d="M415 117 H382" marker-end="url(#arE)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card">
+        <span class="label label--solve">현재 · 사진 상태 컬럼 = 작업 큐</span>
+        <div class="diagram">
+          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현재 구조: API 서버는 사진 상태를 ANALYZING으로 저장하고 바로 응답한다. 분석 워커가 5초마다 SKIP LOCKED로 대기 중인 사진을 가져가 분석 서버를 호출하고, 커밋 후 앱에 푸시를 보낸다. 오래 멈춘 작업은 다음 주기에 대기로 되돌린다">
+            <defs>
+              <marker id="arE2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#989ba2"/></marker>
+            </defs>
+            <rect class="eb" x="0" y="10" width="92" height="50" rx="10"/>
+            <text class="et" x="46" y="32">API 서버</text><text class="es" x="46" y="49">업로드 · 202</text>
+            <rect class="ebA" x="120" y="10" width="150" height="50" rx="10"/>
+            <text class="et" x="195" y="32">PostgreSQL</text><text class="es" x="195" y="49">사진 상태 = 작업 큐</text>
+            <rect class="eb" x="298" y="10" width="104" height="50" rx="10"/>
+            <text class="et" x="350" y="32">분석 워커</text><text class="es" x="350" y="49">SKIP LOCKED</text>
+            <rect class="eb" x="430" y="10" width="90" height="50" rx="10"/>
+            <text class="et" x="475" y="32">분석 서버</text><text class="es" x="475" y="49">SAM 3</text>
+            <rect class="eb" x="0" y="92" width="92" height="50" rx="10"/>
+            <text class="et" x="46" y="114">앱</text><text class="es" x="46" y="131">완료 푸시</text>
+            <rect class="ebN" x="298" y="92" width="222" height="50" rx="10"/>
+            <text class="et" x="409" y="114">복구는 한 줄</text><text class="es" x="409" y="131">오래 멈춘 작업을 다음 주기에 되돌림</text>
+            <path class="el" d="M92 35 H118" marker-end="url(#arE2)"/>
+            <path class="el" d="M298 35 H272" marker-end="url(#arE2)"/>
+            <path class="el" d="M402 35 H428" marker-end="url(#arE2)"/>
+            <path class="el" d="M330 60 V74 H46 V90" marker-end="url(#arE2)"/>
+            <text class="em" x="195" y="78" text-anchor="middle">커밋이 끝난 뒤 푸시</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <table class="ptable">
+        <tr class="th"><td></td><td>1차 설계</td><td>현재</td></tr>
+        <tr><td>유실 대비</td><td>Inbox 테이블에 먼저 기록한 뒤 ack</td><td>작업 상태가 처음부터 DB에 있어 잃어버릴 경로가 없음</td></tr>
+        <tr><td>중복 처리</td><td>메시지 ID로 멱등 처리</td><td>행 잠금(<code>SKIP LOCKED</code>)으로 한 워커만 가져감</td></tr>
+        <tr><td>복구</td><td>재처리 API·배치가 미처리 이벤트를 다시 실행</td><td>오래 멈춘 작업을 다음 주기에 대기 상태로 되돌림</td></tr>
+        <tr><td>결과 알림</td><td>앱이 결과를 폴링</td><td>커밋이 끝난 뒤 푸시</td></tr>
+      </table>
     </div>
   </div>
 </section>
