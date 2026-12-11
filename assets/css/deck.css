@@ -9,7 +9,7 @@
   --card: #ffffff;
   --ink: #16161a;
   --ink-2: #474750;
-  --ink-3: #85858f;
+  --ink-3: #6c6c76; /* 라벨·탈락한 선택지·주석 글자. 흰 카드 위에서 대비 4.5:1 이상 */
   --line: #dcd9d0;
   --line-2: #e8e6df;
   --accent: #2b4cff;
@@ -169,6 +169,13 @@ code {
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(18px, 3vw, 48px); align-items: center; }
 .split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .split--wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+/* 칸 비율. 인라인 style로 쓰면 아래 "작은 화면" 규칙(한 칸으로 접기)을 덮어써서 폰에서도 두 칸이 된다.
+   클래스로 두고 이 파일에서 그 규칙보다 앞에 둔다. */
+.cols-7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.cols-6-5 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.cols-5-7 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+/* 칸 안에 가로로 스크롤되는 그림(.diagram)이 있어도 칸이 화면 밖으로 늘어나지 않게 한다. */
+.grid > *, .split > * { min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -406,15 +413,14 @@ code {
 }
 .cover__links a:hover { border-color: #8fa2ff; background: #1a1d33; }
 .cover__hint {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: 12.5px; /* 한글 안내문이라 고정폭·넓은 자간을 쓰지 않는다. 키 모양(.kbd)만 고정폭 */
   color: var(--night-ink-2);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .kbd {
+  font-family: var(--mono);
   display: inline-grid;
   place-items: center;
   min-width: 22px;
@@ -666,7 +672,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   --card: #ffffff;
   --ink: #000000;
   --ink-2: #444444;
-  --ink-3: #989ba2;
+  --ink-3: #676b74; /* 회색·옅은 파랑 카드 위에서 대비 4.5:1 이상 */
   --line: #e5e7ea;
   --line-2: #f0f1f3;
   --accent: #2868ff;
@@ -811,6 +817,8 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 .finding b { font-size: clamp(13px, 0.35vw + 0.6vh, 15px); letter-spacing: -0.01em; line-height: 1.4; }
 .finding span { font-size: clamp(12.5px, 0.3vw + 0.55vh, 14px); color: var(--ink-2); line-height: 1.5; }
 .finding em { font-style: normal; font-weight: 700; color: var(--accent); }
+/* 회색 카드 안에 들어간 finding은 바탕이 같아 들여쓰기만 남는다. 흰 면으로 구분한다. */
+.slide--dalock .card .finding { background: #fff; }
 
 /* 측정 막대 */
 .bars { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
@@ -891,6 +899,41 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
   .diagram--tight svg { max-height: 46vh; }
 }
 
+/* ---------- 세로 801~940px 창 (맥북 프로 14형 브라우저 창, 1600×900 등) ----------
+   글자 크기는 그대로 두고 여백만 줄인다. 이 구간에서 14·15·22장이 화면을 조금 넘쳤다.
+   PDF로 저장할 때(1600×900 쪽)도 같은 여백을 쓴다. */
+
+@media screen and (min-width: 1081px) and (min-height: 801px) and (max-height: 940px), print {
+  .slide { --pad-y: 22px; }
+  .slide__body { gap: 14px; padding: 12px 0 6px; }
+  .slide__body > .title-block { margin-bottom: 2px; }
+  .card, .decision { padding: 13px 16px; gap: 6px; }
+  .lead { font-size: 15px; line-height: 1.55; }
+  .ptable td { padding: 5px 8px; }
+  .project { padding: 7px 0; }
+  .diagram--tight svg { max-height: 44vh; }
+}
+
+/* ---------- 세로 690px 이하 창 (1366×768 노트북의 브라우저 창) ---------- */
+
+@media screen and (min-width: 1081px) and (max-height: 690px) {
+  .slide { --pad-y: 10px; }
+  .slide__head { padding-bottom: 6px; }
+  .slide__body { gap: 8px; padding: 8px 0 2px; }
+  .slide__body > .title-block { margin-bottom: 0; gap: 6px; }
+  .title { font-size: clamp(22px, 1.4vw + 1vh, 28px); }
+  .lead { font-size: 13px; line-height: 1.5; }
+  .card, .decision { padding: 9px 12px; gap: 4px; }
+  .flow__step { padding: 7px 10px; }
+  .ptable td { padding: 4px 8px; }
+  .project { padding: 5px 0; gap: 2px; }
+  .project p { font-size: 12.5px; }
+  .skill-rows { gap: 3px; }
+  .skill-rows div { font-size: 12.5px; }
+  .diagram svg { max-height: 50vh; }
+  .diagram--tight svg { max-height: 42vh; }
+}
+
 /* ---------- 작은 화면 ---------- */
 
 @media screen and (max-width: 1080px) {
@@ -904,8 +947,10 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
   .flow__step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -19px; transform: translateX(-50%) rotate(90deg); }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .dots { display: none; }
+  .cover__hint { display: none; } /* 키보드 안내는 폰에서 쓸 일이 없다 */
   .diagram { overflow-x: auto; }
-  .diagram svg { min-width: 680px; max-height: none; }
+  .diagram svg { min-width: var(--min-w, 680px); max-height: none; }
+  .bars li { grid-template-columns: 26px minmax(0, 1.5fr) minmax(0, 1fr) 50px; gap: 8px; }
   .slide { min-height: auto; }
   .cover { min-height: 100svh; }
 }
@@ -926,10 +971,11 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
     break-after: page;
     page-break-after: always;
     border: 0;
-    padding: 40px 80px;
+    padding: 32px 80px; /* 화면(1600×900)과 같은 세로 여백. 40px이면 13·15장이 아래 여백을 먹는다 */
   }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .diagram svg { max-height: 560px; }
+  .diagram--tight svg { max-height: 432px; } /* 위 규칙이 화면용 48vh를 덮어써 14장이 쪽 밖으로 잘렸다 */
   .dl-grad { background: none; color: #a48cff; -webkit-text-fill-color: #a48cff; }
 }
 
@@ -945,3 +991,16 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
 
 /* 비교표 머리글 */
 .ptable tr.th td { border-top: 0; padding-top: 0; font-size: 12px; font-weight: 700; color: var(--ink); }
+
+/* ---------- 게슈탈트 정리 ---------- */
+/* 유사성: 같은 역할의 키커·카드 라벨은 섹션과 상관없이 같은 모양으로 쓴다.
+   한글을 자간 넓은 고정폭 대문자 스타일로 쓰면 글자가 흩어져 보여 다락 구간과 다른 요소처럼 읽혔다. */
+.kicker { font-family: var(--sans); text-transform: none; letter-spacing: -0.01em; font-size: 15px; font-weight: 700; }
+.card .label { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 700; }
+
+/* 근접성: 제목 묶음과 본문 사이를 본문 안 묶음 사이보다 넓게 띄워 위계를 만든다. */
+.slide__body > .title-block { margin-bottom: clamp(4px, 1.2vh, 14px); }
+
+/* 연속성: 여러 줄 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게. */
+.title { text-wrap: balance; }
+.lead, .card p, .decision__why { text-wrap: pretty; }

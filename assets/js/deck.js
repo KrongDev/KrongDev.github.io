@@ -6,6 +6,29 @@
   const total = slides.length;
   const pad = (n) => String(n).padStart(2, '0');
 
+  // 가운뎃점(·)이 줄 첫머리에 오지 않게 한다.
+  // word-break: keep-all은 글자·숫자 사이의 줄바꿈만 막는다. 가운뎃점은 문장부호라서
+  // "스키마 / ·API"처럼 점 앞에서 줄이 바뀔 수 있다. 점 앞에 폭 없는 단어 결합자(U+2060)를
+  // 넣으면 점 앞에서는 끊기지 않고 점 뒤에서는 끊길 수 있다. 제목은 글자가 커서 점 뒤에서도
+  // 끊기지 않게 한다. " · "처럼 띄어 쓴 구분점은 앞 낱말에 붙여 둔다.
+  // 화면에 그릴 때만 바꾸므로 index.html의 글은 그대로다.
+  (function keepMiddleDots() {
+    const WJ = '\u2060';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.nodeValue.indexOf('·') === -1) continue;
+      if (!n.parentElement || n.parentElement.closest('svg, code, script, style')) continue;
+      nodes.push(n);
+    }
+    nodes.forEach((n) => {
+      let s = n.nodeValue.replace(/(\S)·/g, '$1' + WJ + '·').replace(/ ·/g, '\u00A0·');
+      if (n.parentElement.closest('h1, h2')) s = s.replace(/·(?=\S)/g, '·' + WJ);
+      n.nodeValue = s;
+    });
+  })();
+
   // 슬라이드 머리의 번호 채우기
   slides.forEach((slide, i) => {
     if (!slide.id) slide.id = 's' + (i + 1);
