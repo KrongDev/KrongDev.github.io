@@ -16,6 +16,7 @@
   --accent-ink: #1a34d6;
   --accent-soft: #e6eaff;
   --hot: #ff5b1f;
+  --hot-ink: #b83c06; /* 작은 글자용. 베이지 카드 위 대비 4.5:1 이상 */
   --hot-soft: #ffece4;
   --ok: #0f9d58;
   --ok-soft: #e2f5ea;
@@ -40,7 +41,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-@media (min-width: 960px) and (min-height: 640px) {
+/* 스냅은 본문이 두 칸으로 놓이는 폭(1081px)부터만 켠다. 그보다 좁으면 본문이 한 칸으로 접혀
+   슬라이드가 화면보다 길어지는데, 필수 스냅과 긴 슬라이드가 만나면 WebKit이 남은 부분을 건너뛴다.
+   deck.js의 snapQuery와 같은 조건이어야 한다. */
+@media (min-width: 1081px) and (min-height: 640px) {
   html { scroll-snap-type: y mandatory; }
 }
 
@@ -240,7 +244,7 @@ code {
   white-space: nowrap;
 }
 .tag--accent { border-color: transparent; background: var(--accent-soft); color: var(--accent-ink); }
-.tag--hot { border-color: transparent; background: var(--hot-soft); color: #c23e0a; }
+.tag--hot { border-color: transparent; background: var(--hot-soft); color: var(--hot-ink); }
 .tag--ok { border-color: transparent; background: var(--ok-soft); color: #0b7a43; }
 .slide--night .tag { background: transparent; border-color: var(--night-line); color: var(--night-ink-2); }
 
@@ -352,8 +356,8 @@ code {
 .psr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
 .psr .card .label { display: flex; align-items: center; gap: 6px; }
 .psr .card .label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
-.label--problem { color: var(--hot) !important; }
-.label--solve { color: var(--accent) !important; }
+.label--problem { color: var(--hot-ink) !important; }
+.label--solve { color: var(--accent-ink) !important; }
 .label--result { color: var(--ok) !important; }
 
 /* ---------- 다이어그램 ---------- */
@@ -364,7 +368,9 @@ code {
   border-radius: var(--radius);
   padding: clamp(10px, 1.2vw, 20px);
 }
-.diagram svg { width: 100%; height: auto; max-height: 62vh; margin: 0 auto; }
+/* --w는 그림의 설계 폭(viewBox 폭)이다. 칸이 그보다 넓어도 1.12배까지만 키운다.
+   상한이 없으면 한 단으로 접히는 폭(1080px 이하)에서 작은 그림이 칸 폭 전체로 늘어나 글자가 본문의 두 배가 된다. */
+.diagram svg { width: 100%; max-width: min(100%, calc(var(--w, 9999px) * 1.12)); height: auto; max-height: 62vh; margin: 0 auto; }
 .diagram--tight svg { max-height: 48vh; }
 .diagram svg text { font-family: var(--sans); }
 .diagram svg .mono { font-family: var(--mono); }
@@ -481,14 +487,14 @@ code {
 /* ---------- 비교 표 ---------- */
 
 .ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
-.ptable td { padding: 7px 8px; border-top: 1px solid var(--line-2); vertical-align: top; color: var(--ink-2); line-height: 1.5; }
-.ptable td:first-child { white-space: nowrap; width: 1%; }
+.ptable td, .ptable th { padding: 7px 8px; border-top: 1px solid var(--line-2); vertical-align: top; color: var(--ink-2); line-height: 1.5; font-weight: 400; text-align: left; }
+.ptable tr > :first-child { white-space: nowrap; width: 1%; }
 .ptable td.x, .ptable td.o { width: 1%; text-align: center; font-weight: 700; }
 .ptable td.x { color: var(--hot); }
 .ptable td.o { color: var(--accent); }
-.ptable tr.pick td { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
-.ptable tr.pick td:first-child { border-radius: 8px 0 0 8px; }
-.ptable tr.pick td:last-child { border-radius: 0 8px 8px 0; }
+.ptable tr.pick > * { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.ptable tr.pick > :first-child { border-radius: 8px 0 0 8px; }
+.ptable tr.pick > :last-child { border-radius: 0 8px 8px 0; }
 
 /* ---------- 작은 흐름 ---------- */
 
@@ -569,8 +575,10 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 
 /* ---------- 등장 애니메이션 ---------- */
 
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.is-visible .reveal { opacity: 1; transform: none; }
+/* 글은 기본으로 보인다. <head>의 한 줄 스크립트가 <html>에 anim을 붙였을 때만 숨겼다가 띄운다.
+   스크립트가 꺼져 있거나 deck.js를 못 받으면 anim이 없거나 떼어져서 글이 그대로 보인다. */
+.anim .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.anim .is-visible .reveal { opacity: 1; transform: none; }
 .is-visible .reveal:nth-child(2) { transition-delay: .06s; }
 .is-visible .reveal:nth-child(3) { transition-delay: .12s; }
 .is-visible .reveal:nth-child(4) { transition-delay: .18s; }
@@ -578,8 +586,16 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .anim .reveal, .reveal { opacity: 1; transform: none; transition: none; }
 }
+/* 움직임 줄이기 설정의 나머지 규칙은 파일 맨 끝에 있다. 여기 두면 뒤에 오는 선언에 덮인다. */
+
+/* 가운뎃점과 그 앞 글자를 한 줄에 묶는다 (deck.js keepMiddleDots가 넣는 요소) */
+no-break { white-space: nowrap; }
+
+/* 목차에서 키보드로 고른 장은 초점만 받고 테두리는 그리지 않는다. 가로로 미는 그림은 초점을 보여 준다. */
+.slide:focus { outline: none; }
+.diagram:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* =========================================================
    표지 오른쪽 · 앱 화면 부채꼴
@@ -624,6 +640,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 .phone img {
   display: block;
   width: 100%;
+  height: auto; /* img의 height 속성(원래 크기)이 그대로 높이가 되지 않게 */
   aspect-ratio: 466 / 862;
   object-fit: cover;
   border-radius: 23px;
@@ -660,6 +677,10 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   .phone { width: 128px; }
   .phones__legend { font-size: 11px; }
 }
+@media screen and (max-width: 360px) {
+  .phones { height: 360px; }
+  .phone { width: 112px; } /* 320px 폭에서 양옆 폰이 화면 밖으로 나가지 않게 */
+}
 
 /* =========================================================
    다락 경력 장 · 다락 서비스 스타일
@@ -679,6 +700,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   --accent-ink: #1b54e0;
   --accent-soft: #e6eeff;
   --hot: #f2414f;
+  --hot-ink: #c81e33; /* 작은 글자용. 회색·옅은 파랑 카드 위 대비 4.5:1 이상 */
   --hot-soft: #ffedef;
   --ok: #12b76a;
   --ok-soft: #e3f8ec;
@@ -743,14 +765,14 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .slide--dalock .flow__step--accent { background: var(--accent); }
 .slide--dalock .flow__step--accent b,
 .slide--dalock .flow__step--accent span { color: #fff; }
 .slide--dalock .flow__step--accent::before { background: rgba(255, 255, 255, 0.2); color: #fff; }
 .slide--dalock .flow__step--hot { background: var(--hot-soft); }
-.slide--dalock .flow__step--hot::before { background: #fff; color: var(--hot); }
+.slide--dalock .flow__step--hot::before { background: #fff; color: var(--hot-ink); }
 
 .slide--dalock .decision__why { border-top-color: #e1e3e6; }
 .slide--dalock .decision__q .num {
@@ -758,6 +780,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
+  color: var(--accent-ink);
   background: var(--accent-soft);
   vertical-align: 2px;
 }
@@ -770,7 +793,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   background: var(--paper-2);
 }
 .slide--dalock .stat b { color: var(--ink); }
-.slide--dalock .stat b small { color: var(--accent); }
+.slide--dalock .stat b small { color: var(--accent-ink); }
 
 /* 카드 안의 작은 지표 줄 */
 .kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
@@ -780,9 +803,9 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 @media screen and (max-width: 520px) { .kpis { grid-auto-flow: row; } }
 
 .slide--dalock .patent { background: #fff; }
-.slide--dalock .patent__badge { font-family: var(--sans); border-radius: 12px; }
-.slide--dalock .ptable td { border-top-color: #e6e8eb; }
-.slide--dalock .ptable tr.pick td { background: var(--accent-soft); }
+.slide--dalock .patent__badge { font-family: var(--sans); border-radius: 12px; color: var(--accent-ink); }
+.slide--dalock .ptable td, .slide--dalock .ptable th { border-top-color: #e6e8eb; }
+.slide--dalock .ptable tr.pick > * { background: var(--accent-soft); }
 .slide--dalock code { background: #e9ebee; }
 
 .slide--dalock .diagram { background: var(--paper-2); border: 0; border-radius: 24px; }
@@ -800,7 +823,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
   padding: 2px 7px;
   border-radius: 4px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   white-space: nowrap;
 }
 .meetings b { display: block; font-size: clamp(13px, 0.35vw + 0.6vh, 15px); color: var(--ink); line-height: 1.4; }
@@ -816,7 +839,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 }
 .finding b { font-size: clamp(13px, 0.35vw + 0.6vh, 15px); letter-spacing: -0.01em; line-height: 1.4; }
 .finding span { font-size: clamp(12.5px, 0.3vw + 0.55vh, 14px); color: var(--ink-2); line-height: 1.5; }
-.finding em { font-style: normal; font-weight: 700; color: var(--accent); }
+.finding em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
 /* 회색 카드 안에 들어간 finding은 바탕이 같아 들여쓰기만 남는다. 흰 면으로 구분한다. */
 .slide--dalock .card .finding { background: #fff; }
 
@@ -828,7 +851,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 .bars i { display: block; height: 12px; width: var(--w); border-radius: 4px; background: #c9ccd2; }
 .bars em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .bars li.hit i { background: var(--accent); }
-.bars li.hit em { color: var(--accent); }
+.bars li.hit em { color: var(--accent-ink); }
 
 /* 다락 표지(어두운 구간) */
 .slide--dalock-dark {
@@ -838,6 +861,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 }
 .slide--dalock-dark .slide__head { border-bottom-color: #1f1f22; color: #8a8d94; }
 .slide--dalock-dark .slide__head b { color: #fff; }
+.slide--dalock-dark .dl-sub { color: #9a9da5; } /* --ink-3은 검은 바탕에서 대비가 모자란다 */
 .slide--dalock-dark .slide__body { align-items: center; text-align: center; }
 .dl-eyebrow { font-size: 15px; font-weight: 600; color: #b8bbc2; }
 .dl-grad {
@@ -872,7 +896,7 @@ body.on-night .dots a.is-current { background: #8fa2ff; border-color: #8fa2ff; }
 .dl-chapters b { font-size: 16px; letter-spacing: -0.02em; }
 .dl-chapters span { font-size: 13px; color: #a3a6ad; line-height: 1.5; }
 .dl-lead { font-style: normal; font-size: 11px; font-weight: 700; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(233, 139, 255, 0.16); color: #f0b8ff; vertical-align: 2px; }
-.dl-source { font-size: 12px; color: #6f727a; }
+.dl-source { font-size: 12px; color: #8a8d94; }
 body.on-dalock-dark .dots a { border-color: #6f727a; }
 body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #2868ff; }
 
@@ -893,7 +917,7 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
   .decision__why, .opt { font-size: 12px; }
   .flow__step { padding: 9px 11px; }
   .stat b { font-size: 30px; }
-  .ptable td { padding: 5px 8px; font-size: 12px; }
+  .ptable td, .ptable th { padding: 5px 8px; font-size: 12px; }
   .patent { padding: 9px 12px; }
   .diagram svg { max-height: 54vh; }
   .diagram--tight svg { max-height: 46vh; }
@@ -909,7 +933,7 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
   .slide__body > .title-block { margin-bottom: 2px; }
   .card, .decision { padding: 13px 16px; gap: 6px; }
   .lead { font-size: 15px; line-height: 1.55; }
-  .ptable td { padding: 5px 8px; }
+  .ptable td, .ptable th { padding: 5px 8px; }
   .project { padding: 7px 0; }
   .diagram--tight svg { max-height: 44vh; }
 }
@@ -925,7 +949,7 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
   .lead { font-size: 13px; line-height: 1.5; }
   .card, .decision { padding: 9px 12px; gap: 4px; }
   .flow__step { padding: 7px 10px; }
-  .ptable td { padding: 4px 8px; }
+  .ptable td, .ptable th { padding: 4px 8px; }
   .project { padding: 5px 0; gap: 2px; }
   .project p { font-size: 12.5px; }
   .skill-rows { gap: 3px; }
@@ -974,6 +998,7 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
     padding: 32px 80px; /* 화면(1600×900)과 같은 세로 여백. 40px이면 13·15장이 아래 여백을 먹는다 */
   }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .slide__body { zoom: 1 !important; } /* deck.js fitSlides가 화면용으로 건 배율 */
   .diagram svg { max-height: 560px; }
   .diagram--tight svg { max-height: 432px; } /* 위 규칙이 화면용 48vh를 덮어써 14장이 쪽 밖으로 잘렸다 */
   .dl-grad { background: none; color: #a48cff; -webkit-text-fill-color: #a48cff; }
@@ -987,10 +1012,22 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
 .screens figcaption i { grid-row: span 2; font-style: normal; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
 .screens figcaption b { font-size: 13px; line-height: 1.3; }
 .screens figcaption span { font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
-@media screen and (max-width: 760px) { .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 폰에서는 두 칸(그림 폭은 190px까지), 601px부터는 네 칸. 세 칸은 쓰지 않는다(3+1로 놓인다). */
+@media screen and (max-width: 600px) { .screens { grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; } }
+
+/* 13장 "구조의 변화"의 두 그림이 함께 쓰는 모양.
+   그림 안 <style>은 문서 전체에 적용돼서, 한 그림에만 적어 두면 다른 그림이 거기에 기대게 된다. */
+.diagram svg .eb { fill: #fff; stroke: #e1e3e6; stroke-width: 1.2; }
+.diagram svg .ebA { fill: #e6eeff; stroke: #2868ff; stroke-width: 1.2; }
+.diagram svg .ebX { fill: #fff5f5; stroke: #f2414f; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.diagram svg .ebN { fill: #fff; stroke: none; }
+.diagram svg .et { font-size: 14px; font-weight: 700; fill: #111; text-anchor: middle; }
+.diagram svg .es { font-size: 11.5px; fill: #6b6f78; text-anchor: middle; }
+.diagram svg .em { font-size: 11px; fill: #6b6f78; paint-order: stroke; stroke: #f3f4f5; stroke-width: 4px; stroke-linejoin: round; }
+.diagram svg .el { stroke: #989ba2; stroke-width: 1.4; fill: none; }
 
 /* 비교표 머리글 */
-.ptable tr.th td { border-top: 0; padding-top: 0; font-size: 12px; font-weight: 700; color: var(--ink); }
+.ptable tr.th > * { border-top: 0; padding-top: 0; font-size: 12px; font-weight: 700; color: var(--ink); }
 
 /* ---------- 게슈탈트 정리 ---------- */
 /* 유사성: 같은 역할의 키커·카드 라벨은 섹션과 상관없이 같은 모양으로 쓴다.
@@ -1004,3 +1041,11 @@ body.on-dalock-dark .dots a.is-current { background: #2868ff; border-color: #286
 /* 연속성: 여러 줄 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게. */
 .title { text-wrap: balance; }
 .lead, .card p, .decision__why { text-wrap: pretty; }
+
+/* ---------- 움직임 줄이기 설정 ----------
+   이 블록은 파일 맨 끝에 둔다. 앞에 두면 같은 명시도의 뒤쪽 선언(.phone의 transition 등)에 덮인다. */
+@media (prefers-reduced-motion: reduce) {
+  .progress, .dots a, .dots a span, .phone, .cover__links a, .dl-chapters a { transition: none; }
+  .phones:hover .phone--left { --dx: -60%; --rot: -12deg; }
+  .phones:hover .phone--right { --dx: 60%; --rot: 12deg; }
+}
