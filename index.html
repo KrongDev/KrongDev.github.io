@@ -65,12 +65,12 @@
     </div>
     <div class="phones reveal">
       <figure class="phone phone--left"><img src="assets/img/app-recommend.png" width="466" height="862" alt="다락 앱 지점·유닛 추천 결과 화면: 추천 지점과 맞는 유닛, 가격을 보여 준다"></figure>
-      <figure class="phone phone--right"><img src="assets/img/app-arcade.png" width="569" height="1000" alt="아케이드박스 핀볼 게임 화면"></figure>
+      <figure class="phone phone--right"><img src="assets/img/inv-seg.jpg" width="375" height="812" alt="다락 앱 디지털 인벤토리 AI 분석 화면: AI가 찾은 물품에 윤곽선과 분류 이름표가 붙어 있다"></figure>
       <figure class="phone phone--center"><img src="assets/img/app-home.jpg" width="693" height="1275" alt="다락 앱 홈 화면: 가까운 다락 찾기, AI 공간 에이전트, 아이템창 등"></figure>
       <p class="phones__legend">
         <span>다락 · 지점·유닛 추천</span>
         <span><b>다락 앱</b></span>
-        <span>아케이드박스 · 개인</span>
+        <span>다락 · 디지털 인벤토리</span>
       </p>
     </div>
   </div>
@@ -111,9 +111,9 @@
       </div>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b>2<small>건</small></b><span>특허 출원 진행<br>(서버·단말 명세서 4편)</span></div>
-      <div class="stat"><b>41<small>편</small></b><span>AI와 함께 쓴<br>설계·구현 계획 문서</span></div>
-      <div class="stat"><b>380<small>+</small></b><span>Kotlin 서비스 2개에<br>올린 커밋</span></div>
+      <div class="stat"><b>2<small>건</small></b><span>특허 출원 진행<br>서버·단말 명세서 4편</span></div>
+      <div class="stat"><b>−88<small>%</small></b><span>지도 API 부하 테스트 P95<br>1.56초 → 180ms</span></div>
+      <div class="stat"><b>1<small>개월</small></b><span>박스픽업 결제 서버를 맡아<br>착수부터 론칭까지</span></div>
       <div class="stat"><b>265<small>개</small></b><span>geon-kit 플러그인의<br>단위 테스트</span></div>
     </div>
   </div>
@@ -122,7 +122,7 @@
 <!-- ============================================================
      다락 경력 표지 — 다락 서비스의 어두운 구간 스타일
      ============================================================ -->
-<section class="slide slide--dalock slide--dalock-dark" data-title="다락 (2026.03 — 현재)">
+<section class="slide slide--dalock slide--dalock-dark" data-title="다락 · 2026.03 — 현재">
   <header class="slide__head"><b><i class="dl-mark">다락</i>미니창고 다락<span class="dl-sub">Career · 2026.03 — 현재</span></b><span data-num></span></header>
   <div class="slide__body">
     <p class="dl-eyebrow reveal">셀프스토리지 미니창고 다락 · 백엔드 개발자 · 프로젝트 리드</p>
@@ -135,10 +135,10 @@
     <div class="dl-chapters reveal">
       <a href="#rec"><i>01</i><b>지점·유닛 추천 <em class="dl-lead">팀 리딩</em></b><span>3D 적재 시뮬레이션과 지점 스코어링 · 특허 출원 진행</span></a>
       <a href="#inventory"><i>02</i><b>디지털 인벤토리 <em class="dl-lead">팀 리딩</em></b><span>사진 한 장으로 물품 목록 · 직접 호스팅한 분할 모델 · 고객 물품 데이터를 확보해 서비스 도메인 확장의 기반을 마련</span></a>
-      <a href="#payment"><i>03</i><b>박스픽업 결제</b><span>중복 · 위조 · 부분 실패에 강한 결제와 환불</span></a>
-      <a href="#perf"><i>04</i><b>성능 · 인프라</b><span>지도 API P95 −88% · JVM 메모리 한도 진단 · 메인 서버 개발 배포 −32% · 리플리카 라우팅 · 추적 배치</span></a>
+      <a href="#payment"><i>03</i><b>박스픽업 결제</b><span>웹훅 중복·위조 대응 · 환불 실패 기록</span></a>
+      <a href="#perf"><i>04</i><b>성능 · 인프라</b><span>지도 API 부하 테스트 P95 −88% · JVM 메모리 한도 진단 · 메인 서버 개발 배포 −32% · 리플리카 라우팅 · 추적 배치</span></a>
     </div>
-    <p class="dl-source reveal">서비스 수치: 다락 서비스 소개 페이지(dalock.kr), 2026년 12월 14일 확인</p>
+    <p class="dl-source reveal">서비스 수치: dalock.kr 서비스 소개 · 2026년 12월 14일 확인</p>
   </div>
 </section>
 
@@ -162,10 +162,10 @@
       <div class="flow__step flow__step--accent"><b>지점 추천</b><span>점수 상위 3곳 → 계약</span></div>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b>2<small>편</small></b><span>이 기능으로 진행 중인 특허 출원<br>(서버 방법·시스템 / 단말 UI)</span></div>
-      <div class="stat"><b>5,489<small>줄</small></b><span>백엔드 도메인 Kotlin 92개 파일<br>도메인 커밋 39건 전부 직접 작성</span></div>
-      <div class="stat"><b>200<small>+</small></b><span>단위 테스트<br>(외부 의존 없이 도는 순수 테스트)</span></div>
-      <div class="stat"><b>1,002<small>개</small></b><span>물품 사전 시드 데이터<br>(20개 분류, 동의어 포함)</span></div>
+      <div class="stat"><b>2<small>편</small></b><span>이 기능의 특허 명세서<br>서버 방법·시스템과 단말 UI</span></div>
+      <div class="stat"><b>5,489<small>줄</small></b><span>백엔드 도메인 Kotlin 92개 파일<br>도메인 커밋 39건 모두 제가 올림</span></div>
+      <div class="stat"><b>200<small>+</small></b><span>DB·외부 API 없이 도는<br>단위 테스트</span></div>
+      <div class="stat"><b>1,002<small>개</small></b><span>물품 사전 시드 데이터<br>20개 분류와 동의어 포함</span></div>
     </div>
   </div>
 </section>
@@ -183,7 +183,7 @@
     <div class="grid grid-2 reveal" style="align-items:stretch">
       <div class="card">
         <span class="label">01 · 데이터로 이탈 구간 찾기</span>
-        <p>Mixpanel로 탐색 피로도를 분석해 보니 고객은 지도에서 지점을 찾는 단계와 유닛을 고르는 단계에서 가장 많이 이탈했습니다. 고객 인터뷰 기록에서도 추천·비교 기능을 원하는 목소리가 있었습니다. 그래서 <b>고객이 자기에게 맞는 유닛 규격을 모른다</b>는 것을 원인으로 보고 대안을 비교했습니다.</p>
+        <p>Mixpanel로 탐색 피로도를 분석해 보니 고객은 지도에서 지점을 찾는 단계와 유닛을 고르는 단계에서 가장 많이 이탈했습니다. 고객 인터뷰 기록에서도 추천·비교 기능을 원하는 목소리가 있었습니다. 그래서 <b>고객이 자기에게 맞는 유닛 규격을 모른다</b>는 것을 원인으로 가정하고 대안을 비교했습니다.</p>
         <table class="ptable">
           <tr><th scope="row">필터·검색 개선</th><td>규격을 이미 알아야 쓸 수 있음</td><td class="x">✕</td></tr>
           <tr><th scope="row">비교 기능</th><td>비교할 후보부터 찾아야 함</td><td class="x">✕</td></tr>
@@ -209,7 +209,7 @@
         <span class="label">04 · 출시 후 데이터 확인</span>
         <div class="kpis">
           <div><b>약 2.2배</b><span>추천 버튼 표시를 바꾼 뒤 추천 기능 주간 이용자</span></div>
-          <div><b>29% 대 37%</b><span>계약 완료율 · 일반 경로 대 추천에서 시작한 계약</span></div>
+          <div><b>29% 대 37%</b><span>경로별 계약 완료율 · 일반 경로 대 추천에서 시작한 계약</span></div>
         </div>
         <p>추천 버튼이 상담 채팅 버튼과 비슷해 눈에 띄지 않는 것을 찾아 표시를 바꿨습니다. 추천 실패의 절반 이상이 "반경 안에 계약 가능한 유닛 없음"이라는 것도 확인해, 신규 지점 요청 기능을 다음 단계로 제안했습니다.</p>
         <p class="note">2026.04 — 12 · Mixpanel 기준</p>
@@ -227,7 +227,7 @@
     <div class="title-block reveal">
       <p class="kicker">현장 답사</p>
       <h2 class="title">정책 문서에는 유닛 치수가 없어서,<br><em>지점에 가서 직접 확인</em>했습니다.</h2>
-      <p class="lead" style="max-width:none">유닛 정책은 부피 기준이라 적재 시뮬레이션에 필요한 가로·세로·높이가 없었습니다. 지점에 가서 유형별 유닛의 크기와 내부 구조를 보고 사진으로 남긴 뒤, 정책 문서와 운영 담당자에게 받은 정보를 맞춰 <b>시뮬레이션용 유닛 규격표</b>를 새로 만들었습니다.</p>
+      <p class="lead" style="max-width:none">유닛 정책은 부피 기준이라 적재 시뮬레이션에 필요한 가로·세로·높이가 없었습니다. 유형별 유닛의 크기와 내부 구조를 보고 사진으로 남긴 뒤, 정책 문서와 운영 담당자에게 받은 정보를 맞춰 <b>시뮬레이션용 유닛 규격표</b>를 새로 만들었습니다.</p>
     </div>
     <div class="split cols-7-5 reveal" style="align-items:stretch">
       <div class="diagram units-figure" role="img" aria-label="현장에서 확인한 유닛 유형 개념도: 슬림, 큐브, 스몰, 미디움, 라지. 슬림 안에는 선반이 있다">
@@ -307,7 +307,7 @@
       <div class="decision">
         <p class="decision__q"><span class="num">02</span>안전 여유는 어디에 둘까</p>
         <div class="options">
-          <span class="opt">물품 부피에 버퍼 계수 (1.3 → 1.1 → 1.2로 흔들림)</span>
+          <span class="opt">물품 부피에 버퍼 계수를 곱함</span>
           <span class="opt opt--pick">유닛 치수를 보수적으로 줄여서 시뮬레이션</span>
         </div>
         <p class="decision__why">버퍼 계수는 근거 없이 계속 바뀌었습니다. 유닛을 실제보다 작게 잡아 <b>계산에 안전 여유</b>를 뒀습니다. 유닛을 시도하는 순서도 부피 순 대신 폭이 좁고 저렴한 순으로 정했습니다.</p>
@@ -324,7 +324,7 @@
         <p class="decision__q"><span class="num">04</span>세션 상태는 어디에 둘까</p>
         <div class="options">
           <span class="opt">진행 중엔 Redis, 끝나면 DB에 저장</span>
-          <span class="opt opt--pick">세션은 DB에만 저장 (Redis에는 세션을 두지 않음)</span>
+          <span class="opt opt--pick">세션 상태는 DB에만 저장</span>
         </div>
         <p class="decision__why">이중 저장은 재방문 복원과 분석을 복잡하게 만들었습니다. 세션 상태는 DB에만 저장하고, Redis 락은 답변을 검증하고 저장하는 구간에만 씁니다.</p>
       </div>
@@ -334,12 +334,12 @@
           <span class="opt">락·트랜잭션 하나 안에서 검증 → AI 호출 → 저장</span>
           <span class="opt opt--pick">검증과 저장에만 락을 잡고 AI 호출은 락 밖에서</span>
         </div>
-        <p class="decision__why">외부 호출이 락과 DB 커넥션을 붙잡으면 커넥션 풀이 고갈됩니다. <b>검증(락) → 실행(락 없음) → 저장(락)</b>으로 나누고, 저장 직전에 단계를 다시 확인해 경쟁 상태를 줄였습니다.</p>
+        <p class="decision__why">느린 외부 호출이 락과 DB 커넥션을 붙잡으면 요청이 몰릴 때 커넥션 풀이 고갈될 수 있습니다. <b>락을 잡고 검증, 락 없이 실행, 다시 락을 잡고 저장</b>하는 세 단계로 나누고, 저장할 때 세션의 현재 단계를 다시 확인해 경쟁 상태를 줄였습니다.</p>
       </div>
       <div class="decision">
         <p class="decision__q"><span class="num">06</span>이 도메인만 구조를 다르게 할까</p>
         <div class="options">
-          <span class="opt">다른 도메인처럼 계층형(Controller → Service → DAO)</span>
+          <span class="opt">다른 도메인처럼 Controller → Service → DAO 계층형</span>
           <span class="opt opt--pick">헥사고날: 조회·영속을 포트 6개로 역전</span>
         </div>
         <p class="decision__why">핵심이 적재·점수 계산 같은 <b>순수 계산</b>이라, 조회·영속을 포트 뒤로 보내 도메인 규칙 테스트가 JPA 없이 돕니다. 다만 AI 호출과 캐시는 아직 구현체를 직접 씁니다. <b>다시 한다면 이 부분부터 포트로 빼겠습니다.</b></p>
@@ -358,7 +358,7 @@
       <p class="kicker">아키텍처</p>
       <h2 class="title">질문은 서버가 정하고, <em>적재와 점수 계산은 외부 의존 없는 순수 코드</em>가 합니다.</h2>
     </div>
-    <div class="diagram reveal" role="img" aria-label="지점·유닛 추천 아키텍처: 앱은 서버가 내려준 질문을 그린다. 추천 세션은 검증(락), 실행(락 없음), 저장(락) 세 단계로 답변을 처리한다. 조회와 저장은 포트를 거쳐 PostgreSQL과 지점 조회 어댑터를 쓴다. Redis와 LLM은 아직 포트 없이 직접 쓴다. 적재 시뮬레이션과 지점 스코어링은 외부 호출 없는 순수 계산이다">
+    <div class="diagram reveal" role="img" aria-label="지점·유닛 추천 아키텍처: 앱은 서버가 내려준 질문을 그린다. 추천 세션은 락을 잡은 검증, 락 없는 실행, 다시 락을 잡은 저장의 세 단계로 답변을 처리한다. 조회와 저장은 포트를 거쳐 PostgreSQL과 지점 조회 어댑터를 쓴다. Redis와 LLM은 아직 포트 없이 직접 쓴다. 적재 시뮬레이션과 지점 스코어링은 외부 호출 없는 순수 계산이다">
       <svg viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" style="--w:1200px">
         <defs>
           <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#989ba2"/></marker>
@@ -523,7 +523,7 @@
             </g>
           </svg>
           <ol class="steps">
-            <li><b>바닥 격자 칸마다 쌓인 높이</b>를 기록합니다(높이맵).</li>
+            <li><b>바닥 격자 칸마다 쌓인 높이</b>를 높이맵에 기록합니다.</li>
             <li>순서: 바닥에만 놓을 수 있는 물품 → 위를 받칠 수 있는 물품 → 큰 물품.</li>
             <li>회전 6방향 × 모든 자리를 시도해 <b>가장 낮은 자리</b>를, 같으면 바닥을 덜 차지하는 회전을 고릅니다.</li>
             <li>위에 무엇도 올릴 수 없는 물품 위에는 쌓지 않습니다.</li>
@@ -532,7 +532,7 @@
         <table class="ptable" style="margin-top:4px">
           <tr><th scope="row">박스 5개</th><td>슬림</td><td class="o">✓</td></tr>
           <tr><th scope="row">박스 20개</th><td>미디움</td><td class="o">✓</td></tr>
-          <tr class="pick"><th scope="row">1.5룸 이삿짐</th><td>부피 합은 시뮬레이션 대상 중 가장 큰 라지 유닛의 부피보다 작지만, 대형 가전이 바닥을 차지해 시뮬레이션에서 배치를 찾지 못함 → <b>보관 불가</b>로 판정. 부피만 더했다면 추천했을 사례</td><td class="x">!</td></tr>
+          <tr class="pick"><th scope="row">1.5룸 이삿짐</th><td>부피 합은 시뮬레이션 대상 중 가장 큰 라지 유닛의 부피보다 작지만, 대형 가전이 바닥을 차지해 시뮬레이션에서 배치를 찾지 못함 → <b>추천에서 제외</b>. 부피만 더했다면 추천했을 사례</td><td class="x">✕</td></tr>
         </table>
       </div>
       <div class="stack" style="gap:12px">
@@ -568,6 +568,208 @@
 </section>
 
 <!-- ============================================================
+     딥다이브 · 박스픽업 결제 웹훅과 환불 트랜잭션
+     ============================================================ -->
+<section id="payment" class="slide slide--dalock" data-title="딥다이브: 박스픽업 결제">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>박스픽업 결제<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">딥다이브 · 박스픽업 결제 웹훅</p>
+      <h2 class="title" style="max-width:none">결제 웹훅의 <em>중복, 위조, 부분 실패</em>에 대비했습니다.</h2>
+      <p class="lead" style="max-width:none"><b>박스픽업</b>은 고객이 포장한 박스를 택배사가 집에서 가져가 계약한 창고 지점으로 옮겨 주는 서비스이고, 창고에서 집으로 보내는 방향도 있습니다. 박스 수만큼 먼저 결제하고, 결제가 확인되면 택배사에 수거를 자동 접수합니다. 기획·QA·앱 화면·디자인은 각 담당자가 맡았고, 저는 <b>스키마·API·배치·어드민 관제까지 서버 전 구간</b>을 맡았습니다. 착수 한 달 만에 론칭했습니다.</p>
+    </div>
+    <div class="flow flow--compact reveal">
+      <div class="flow__step"><b>앱에서 결제</b><span>박스 수만큼 선결제</span></div>
+      <div class="flow__step flow__step--hot"><b>결제 결과 웹훅</b><span>결제사 → 우리 서버, 로그인 인증 없음</span></div>
+      <div class="flow__step"><b>결제사에 다시 조회</b><span>알림 내용을 그대로 믿지 않음</span></div>
+      <div class="flow__step"><b>결제 완료 처리</b><span>주문 상태 · 이력 저장 후 커밋</span></div>
+      <div class="flow__step"><b>택배 수거 접수</b><span>택배사 API 자동 호출</span></div>
+      <div class="flow__step flow__step--hot"><b>거절되면 자동 환불 요청</b><span>주소 검증 거부 등</span></div>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <span class="label label--problem">실패 1 · 같은 알림이 두 번 온다</span>
+        <p>결제사는 응답을 못 받으면 같은 알림을 다시 보냅니다. 두 알림이 동시에 처리되면 이미 끝난 결제를 다시 처리하거나 취소할 수 있습니다.</p>
+        <p><b>→ 대응</b> 결제 행을 <code>SELECT … FOR UPDATE</code>로 잠가 한 번에 하나씩 처리하고, 이미 처리된 결제면 무시합니다. 결제, 고객, 포인트 순으로 잠그는 순서를 고정해 교착 위험을 줄였습니다.</p>
+      </div>
+      <div class="card">
+        <span class="label label--problem">실패 2 · 가짜 알림이 온다</span>
+        <p>결제사가 호출하는 주소라 로그인 인증 없이 열려 있습니다. "내 주문번호 + 남의 결제번호"를 보내면 남의 결제가 취소되거나 내 주문이 공짜로 결제 완료될 수 있습니다.</p>
+        <p><b>→ 대응</b> 결제번호로 결제사에 직접 조회해 주문번호가 다르면 <b>아무것도 취소하지 않고</b> 거절한 뒤 운영 채널에 알립니다. 번호가 같으면 결제 상태와 금액을 확인합니다.</p>
+      </div>
+      <div class="card card--accent">
+        <span class="label label--problem">실패 3 · 환불이 실패하면 접수 기록까지 롤백된다</span>
+        <p>택배사가 접수를 거부해 자동 환불하다 결제사 취소가 실패하는 경우입니다. 환불 서비스에 기본 전파 방식으로 트랜잭션을 붙이면, 예외가 그 경계를 빠져나오는 순간 접수 트랜잭션 전체가 롤백 대상이 됩니다. 호출한 쪽에서 예외를 잡아도 커밋할 수 없어 <b>"접수 거부" 기록까지 사라집니다</b>.</p>
+        <p><b>→ 대응</b> 환불 서비스는 트랜잭션을 직접 열지 않고, 호출한 쪽 트랜잭션 안에서만 동작하게 했습니다. 실패하면 "환불 요청됨"으로 남겨 운영자가 확인합니다.</p>
+      </div>
+    </div>
+    <div class="card reveal">
+      <span class="label">실패 3 · 환불 서비스에 붙일 트랜잭션 전파 옵션을 하나씩 비교한 결과</span>
+      <table class="ptable">
+        <tr><th scope="row"><code>REQUIRED</code> · 기본값</th><td>바깥 트랜잭션에 합류 → 롤백 규칙에 해당하는 예외가 이 경계를 빠져나오면 트랜잭션이 롤백 전용으로 표시됨. 호출한 쪽에서 잡아도 커밋할 수 없음</td><td class="x">✕</td></tr>
+        <tr><th scope="row"><code>MANDATORY</code></th><td>기존 트랜잭션이 없으면 예외, 있으면 합류 → 합류한 뒤에는 REQUIRED와 같은 문제</td><td class="x">✕</td></tr>
+        <tr><th scope="row"><code>REQUIRES_NEW</code></th><td>새 트랜잭션에는 새 영속성 컨텍스트가 열려, 넘겨받은 엔티티의 변경이 그 안에서 감지되지 않음 → 당시 코드에서는 아무것도 저장하지 않는 트랜잭션이 됐고 커넥션만 하나 더 씀</td><td class="x">✕</td></tr>
+        <tr class="pick"><th scope="row">트랜잭션 선언 없음</th><td>경계는 호출한 쪽이 갖고, 예외 처리도 호출한 쪽이 경로별로 정함. 자동 환불은 "환불 요청됨"으로 기록하고 계속, 어드민 수동 환불은 전체 롤백</td><td class="o">✓</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     딥다이브 · 지도 검색 API 성능 — 측정으로 가정 폐기
+     ============================================================ -->
+<section id="perf" class="slide slide--dalock" data-title="딥다이브: 지도 API 성능">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>지도 검색 API<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">딥다이브 · 지도 검색 API 성능</p>
+      <h2 class="title" style="max-width:none">병목을 추측하지 않고, <em>다섯&nbsp;번 다시 측정해서</em> 찾았습니다.</h2>
+      <p class="lead" style="max-width:none">지도 화면은 서비스에서 가장 많이 열리는 화면인데, 지점 목록 API의 P95가 사내 기준인 1초를 넘었습니다. 인스턴스와 커넥션 풀은 그대로 두고 애플리케이션만 고쳐야 했습니다.</p>
+    </div>
+    <div class="split cols-6-5 reveal" style="align-items:stretch">
+      <div class="card">
+        <span class="label">k6 부하 테스트 · 변경마다 같은 조건으로 잰 P95</span>
+        <ol class="bars">
+          <li><b>1차</b><span>변경 전</span><i style="--w:100%"></i><em>1.56s</em></li>
+          <li><b>2차</b><span>거리 계산을 JVM으로</span><i style="--w:90%"></i><em>1.40s</em></li>
+          <li><b>3차</b><span>거리 계산 제거</span><i style="--w:90%"></i><em>1.40s</em></li>
+          <li class="hit"><b>4차</b><span>LATERAL로 쿼리 2회 → 1회</span><i style="--w:13.4%"></i><em>209ms</em></li>
+          <li class="hit"><b>5차</b><span>캐시 AOP 추가</span><i style="--w:11.5%"></i><em>180ms</em></li>
+        </ol>
+        <div class="finding" style="margin-top:4px"><b>측정해 보니 틀렸던 가정</b><span>거리 계산이 병목이라고 보고 두 번 고쳤지만 P95는 1.56초에서 1.40초로 조금 줄었을 뿐입니다. 목록 조회와 최저가 조회가 순서대로 두 번 나가고 있었고, 둘을 <em>한 쿼리로 합치자</em> 209ms로 내려갔습니다.</span></div>
+      </div>
+      <div class="stack" style="gap:10px">
+        <div class="finding"><b>LATERAL JOIN으로 두 쿼리를 하나로</b><span>지점마다 최저가 유닛 1건만 붙이는 단일 쿼리로 합쳐 <em>커넥션 점유 시간 절반</em>, 전송 행 95% 감소. JPQL 기반 QueryDSL로는 LATERAL을 쓸 수 없어 네이티브 쿼리로 작성했습니다.</span></div>
+        <div class="finding"><b>캐시는 어노테이션 한 줄로</b><span>도메인마다 캐시 메서드를 늘리는 대신 캐시 어노테이션과 AOP로 만들고, Redis 조회가 실패하면 <em>자동으로 DB 조회로 폴백</em>해, 캐시를 쓰는 코드가 Redis 장애를 따로 처리하지 않게 했습니다.</span></div>
+        <div class="finding"><b>조회 전용 검색 인덱스</b><span>지점 소개 글에서 24시간·주차·지상 여부 같은 속성을 뽑아 비정규화 테이블로 분리하고, 같은 추출 규칙을 코드에도 넣어 <em>새 지점이 생기면 자동 반영</em>되게 했습니다.</span></div>
+        <p class="note">측정은 개발 환경에서 20 VU로 60초 동안 했습니다. 표의 값은 요청 지연의 P95이고, 처리량 변화는 따로 성과로 세지 않았습니다. 배포 후 운영 로그에서는 P95 48ms를 별도로 관측했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     딥다이브 · 리플리카 라우팅 / 배송 추적 배치
+     ============================================================ -->
+<section id="infra" class="slide slide--dalock" data-title="딥다이브: 라우팅·배치">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>인프라 · 배치<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">딥다이브 · 읽기 리플리카 라우팅과 배치</p>
+      <h2 class="title">리플리카에 연결하지 못하면 <em>읽기를 마스터로 넘기고</em>,<br>배치는 락이 유효한 동안 <em>한 인스턴스에서만</em> 돌게 했습니다.</h2>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <span class="label">읽기 리플리카 라우팅 · 메인 서버</span>
+        <h3>읽기 트랜잭션은 리플리카로, 연결하지 못하면 마스터로</h3>
+        <div class="flow flow--compact">
+          <div class="flow__step"><b>AOP</b><span>@Transactional의 readOnly를 트랜잭션보다 먼저 읽음</span></div>
+          <div class="flow__step"><b>라우팅 키</b><span>READ / WRITE를 스레드 컨텍스트에</span></div>
+          <div class="flow__step flow__step--accent"><b>Routing DataSource</b><span>장애로 제외된 리플리카를 빼고 라운드로빈</span></div>
+        </div>
+        <ul class="bullets">
+          <li>리플리카에서 커넥션을 얻지 못하면 그 리플리카를 바로 후보에서 빼고 마스터로 넘깁니다. 헬스 체커가 주기적으로 검사해 복구되면 다시 넣습니다.</li>
+          <li>설정 한 줄로 켜고 끌 수 있게 해 배포 위험을 줄였습니다.</li>
+          <li><b>함정:</b> 지연 커넥션 프록시를 함께 쓰던 구성에서 라우팅 키가 정해지기 전에 커넥션이 잡히는 경우가 있었습니다. 프록시를 빼고, 트랜잭션에 들어가는 시점의 readOnly 속성으로 커넥션이 정해지게 바꿨습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">박스픽업 배송 추적 배치 · 어드민 서버</span>
+        <h3>외부 택배사 추적을 여러 인스턴스에서 안전하게</h3>
+        <div class="flow flow--compact">
+          <div class="flow__step"><b>분산 락</b><span>TTL을 건 Redis 락으로 한 대만 실행</span></div>
+          <div class="flow__step"><b>키셋 페이징</b><span>id 오름차순, <code>id &gt; lastId</code>로 청크를 자름</span></div>
+          <div class="flow__step flow__step--accent"><b>코루틴 병렬</b><span>세마포어로 동시 호출 수 제한</span></div>
+        </div>
+        <ul class="bullets">
+          <li>외부 크론이 여러 인스턴스를 호출해도 락이 유효한 동안에는 락을 얻은 한 대만 실행합니다. 락은 <code>finally</code>에서 풉니다.</li>
+          <li><b>함정:</b> 추적 중에 상태가 바뀌면 대상 집합이 줄어듭니다. offset 페이징은 그만큼 건너뛰므로 id 키셋으로 바꿨습니다.</li>
+          <li>실패는 건별로 격리합니다. 실패한 박스는 DLQ 테이블에 적재하고 배치 대상에서 빼서, 같은 오류로 외부 API를 반복해서 호출하지 않게 했습니다. 박스당 미처리 DLQ는 한 행만 두고, 운영자가 재처리하면 다시 대상으로 돌아옵니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     딥다이브 · JVM·컨테이너·태스크 메모리와 GC
+     ============================================================ -->
+<section id="ops" class="slide slide--dalock" data-title="딥다이브: JVM 메모리">
+  <header class="slide__head"><b><i class="dl-mark">다락</i>JVM 메모리 · GC<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">딥다이브 · JVM 메모리와 GC</p>
+      <h2 class="title">JVM이 <em>서버 전체 메모리</em>를 기준으로 힙을 잡던 것을 찾아,<br><em>컨테이너에도 메모리 한도</em>를 걸었습니다.</h2>
+      <p class="lead" style="max-width:none">힙 비율을 조정하는 동안 메인 서버 개발 환경의 평일 메모리 사용률이 97.9%까지 올랐습니다. MaxRAM을 되돌리자 사용률이 내려갔고, 원인을 확인하려고 앱 없이 JVM만 띄운 진단 태스크로 JVM이 읽은 메모리와 최대 힙을 확인했습니다.</p>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <span class="label">태스크 한도와 컨테이너 한도 · ECS on EC2</span>
+        <h3>JVM은 자기 컨테이너 cgroup의 한도만 읽었습니다</h3>
+        <div class="diagram" role="img" aria-label="진단 태스크 결과. 태스크에만 1,024MiB 한도를 걸면 컨테이너 cgroup에는 개별 한도가 없어 JVM이 서버 전체 3,845MiB를 메모리로 읽고, 기본 비율 25%로 최대 힙이 약 962MiB가 된다. 컨테이너에도 1,024MiB 한도를 걸면 JVM이 1,024MiB를 읽고 최대 힙은 256MiB가 된다">
+          <svg viewBox="0 0 560 206" xmlns="http://www.w3.org/2000/svg" style="--w:560px;--min-w:520px">
+            <style>
+              .jHost{fill:#f3f4f5;stroke:#c9ccd1;stroke-width:1.2}
+              .jTask{fill:#fff6db;stroke:#f5b301;stroke-width:1.3}
+              .jCtr{fill:#fff;stroke:#989ba2;stroke-width:1.3;stroke-dasharray:5 4}
+              .jCtrOk{fill:#fff;stroke:#111;stroke-width:1.6}
+              .jJvm{fill:#e6eeff;stroke:#2868ff;stroke-width:1.3}
+              .jHd{font-size:13px;font-weight:700;fill:#111}
+              .jLb{font-size:12px;fill:#6b6f78}
+              .jLbK{font-size:12px;font-weight:700;fill:#111}
+              .jLbB{font-size:12px;font-weight:700;fill:#c23e0a}
+              .jJt{font-size:13px;font-weight:700;fill:#2868ff;text-anchor:middle}
+              .jJs{font-size:12px;fill:#2868ff;text-anchor:middle}
+              .jTag{font-size:12px;font-weight:700;fill:#6b6f78}
+            </style>
+            <text class="jTag" x="0" y="13">태스크에만 한도</text>
+            <rect class="jHost" x="0" y="22" width="270" height="182" rx="12"/>
+            <text class="jHd" x="14" y="43">EC2 서버</text><text class="jLb" x="78" y="43">메모리 3,845MiB</text>
+            <rect class="jTask" x="12" y="54" width="246" height="140" rx="10"/>
+            <text class="jHd" x="26" y="75">태스크 cgroup</text><text class="jLbK" x="128" y="75">한도 1,024MiB</text>
+            <rect class="jCtr" x="24" y="86" width="222" height="98" rx="9"/>
+            <text class="jHd" x="38" y="107">컨테이너 cgroup</text><text class="jLbB" x="146" y="107">개별 한도 없음</text>
+            <rect class="jJvm" x="38" y="118" width="194" height="56" rx="9"/>
+            <text class="jJt" x="135" y="141">JVM이 읽은 메모리 3,845MiB</text>
+            <text class="jJs" x="135" y="161">최대 힙 약 962MiB</text>
+
+            <text class="jTag" x="290" y="13">컨테이너에도 한도</text>
+            <rect class="jHost" x="290" y="22" width="270" height="182" rx="12"/>
+            <text class="jHd" x="304" y="43">EC2 서버</text><text class="jLb" x="368" y="43">메모리 3,845MiB</text>
+            <rect class="jTask" x="302" y="54" width="246" height="140" rx="10"/>
+            <text class="jHd" x="316" y="75">태스크 cgroup</text><text class="jLbK" x="418" y="75">한도 1,024MiB</text>
+            <rect class="jCtrOk" x="314" y="86" width="222" height="98" rx="9"/>
+            <text class="jHd" x="328" y="107">컨테이너 cgroup</text><text class="jLbK" x="440" y="107">한도 1,024MiB</text>
+            <rect class="jJvm" x="328" y="118" width="194" height="56" rx="9"/>
+            <text class="jJt" x="425" y="141">JVM이 읽은 메모리 1,024MiB</text>
+            <text class="jJs" x="425" y="161">최대 힙 256MiB</text>
+          </svg>
+        </div>
+        <ul class="bullets">
+          <li>커널은 상위 cgroup에서 태스크 전체의 메모리 한도를 적용했습니다. 진단 JVM은 컨테이너 cgroup의 <code>memory.max</code>를 읽었고, 개별 한도가 없을 때 서버 전체 메모리를 기준으로 최대 힙을 계산했습니다. 컨테이너에도 같은 한도를 걸자 JVM이 읽는 메모리도 그 한도로 바뀌었습니다.</li>
+          <li><b>함정:</b> 힙 비율 옵션인 <code>MaxRAMPercentage</code>도 서버 전체 메모리를 기준으로 계산됩니다. 비율을 낮춰도 최대 힙이 태스크 한도에 가깝거나 넘는 크기로 잡혀서, 비율 조정만으로는 메모리 사용률이 내려가지 않았습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">힙 예산과 GC 선택</span>
+        <h3>컨테이너 한도와 JVM 옵션을 따로 설정했습니다</h3>
+        <div class="flow flow--compact">
+          <div class="flow__step"><b>컨테이너 한도</b><span>태스크 정의에 명시</span></div>
+          <div class="flow__step"><b>MaxRAM 유지</b><span>힙 계산 기준 고정</span></div>
+          <div class="flow__step flow__step--accent"><b>G1 명시</b><span>기본 선택에 맡기지 않음</span></div>
+        </div>
+        <ul class="bullets">
+          <li><code>MaxRAM</code>과 GC 옵션은 그대로 둬서, 한도를 바꾸는 배포로 힙 크기와 GC가 함께 바뀌지 않게 했습니다. <code>MaxRAM</code>은 컨테이너 한도가 빠져도 최대 힙의 계산 기준을 유지합니다. 개발 서버는 <code>-Xlog:gc+init</code>으로 기동 로그에 JVM이 인식한 메모리를 남겨, 설정한 한도와 대조할 수 있게 했습니다.</li>
+          <li>메타스페이스·코드 캐시·스레드 스택 같은 힙 밖 메모리까지 더한 사용량이 한도에 닿고 커널이 메모리를 회수하지 못하면 JVM 프로세스가 종료될 수 있습니다. 그래서 힙 크기를 늘리기 전에는 NMT로 JVM의 네이티브 할당을 살피고, 컨테이너 사용량과 태스크 전체의 메모리 여유를 확인하기로 했습니다.</li>
+          <li><b>함정:</b> 당시 Corretto 17은 JVM이 읽은 메모리가 1,792MiB보다 작으면 서버급 머신으로 보지 않아, GC를 지정하지 않으면 Serial을 선택합니다. 같은 부하에서 관측한 최대 GC 정지 시간은 G1 18~46ms, Serial 102~217ms였고, 이 결과를 근거로 메인 서버는 G1을 명시했습니다.</li>
+        </ul>
+        <p class="note">Corretto 17.0.21 · AL2023 · cgroup v2 · ECS 에이전트 1.74.1 환경의 관측입니다. 그림의 최대 힙은 진단 태스크에서 기본 비율 25%로 잡힌 값입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      02 · 디지털 인벤토리 — 문제와 해법
      ============================================================ -->
 <section id="inventory" class="slide slide--dalock" data-title="인벤토리: 문제와 해법">
@@ -590,16 +792,16 @@
       <div class="card card--soft">
         <span class="label">맡은 범위</span>
         <ul class="bullets">
-          <li><b>팀 리딩:</b> 설계, 일정 계획, 회의를 주도하고 두 차례 리뷰(1차 공유창고 → 2차 디지털 인벤토리)에 맞춰 범위를 다시 잡았습니다.</li>
+          <li><b>팀 리딩:</b> 설계, 일정 계획, 회의를 주도하고 1차 공유창고, 2차 디지털 인벤토리로 이어진 두 차례 리뷰에 맞춰 범위를 다시 잡았습니다.</li>
           <li><b>모델 탐색:</b> 객체 탐지 + 분할 두 단계 조합으로 시작해 텍스트 개념 하나로 탐지·분할을 끝내는 SAM 3로 옮겼습니다. 비용·라이선스·이미지 외부 유출 여부까지 비교했습니다.</li>
           <li><b>프로토타입과 후처리:</b> 이미지 인코딩을 재사용하고, 중복·포함 관계인 결과를 걸러 내고, 짝을 이루는 물품을 묶고, 영역 다각형을 만들었습니다.</li>
-          <li><b>백엔드:</b> 메인 서버의 업로드·조회·확정 API와 어드민 서버의 분석 워커 전체를 맡았습니다. (분석 서버를 운영 환경에 맞게 다듬는 일은 동료가 맡았습니다.)</li>
+          <li><b>백엔드:</b> 메인 서버의 업로드·조회·확정 API와 어드민 서버의 분석 워커 전체를 맡았습니다. 분석 서버를 운영 환경에 맞게 다듬는 일은 동료가 맡았습니다.</li>
         </ul>
       </div>
       <div class="stats">
-        <div class="stat"><b>22<small>개</small></b><span>API (앱 18 · 어드민 4)</span></div>
+        <div class="stat"><b>22<small>개</small></b><span>API · 앱 18, 어드민 4</span></div>
         <div class="stat"><b>6<small>개</small></b><span>테이블 · 마이그레이션 10개</span></div>
-        <div class="stat"><b>128<small>개</small></b><span>이 기능의 테스트 (두 서버 합계)</span></div>
+        <div class="stat"><b>128<small>개</small></b><span>두 서버에 쓴 이 기능의 테스트</span></div>
         <div class="stat"><b>145<small>항목</small></b><span>작성한 QA 체크리스트</span></div>
       </div>
     </div>
@@ -721,17 +923,17 @@
         <div class="options">
           <span class="opt">이미 쓰던 비전 LLM 동기 호출</span>
           <span class="opt">클라우드 GPU 인스턴스</span>
-          <span class="opt opt--pick">이미지 분할 모델(SAM 3)을 사내 서버에 직접 호스팅</span>
+          <span class="opt opt--pick">이미지 분할 모델 SAM 3를 사내 서버에 직접 호스팅</span>
         </div>
         <p class="decision__why">물품마다 <b>픽셀 단위 영역과 크롭</b>이 필요했는데, 이미 쓰던 비전 LLM 호출로는 마스크를 받지 못했습니다. 사내 서버에서 돌리면 사진을 외부 AI 서비스로 보내지 않아도 됩니다. 대신 분석이 분 단위로 길어져서 <b>비동기 처리와 상태값</b>이 필요해졌습니다.</p>
       </div>
       <div class="decision">
         <p class="decision__q"><span class="num">02</span>워커에 일을 어떻게 넘길까</p>
         <div class="options">
-          <span class="opt">메시지 큐 + Inbox 테이블 (처음 구현)</span>
+          <span class="opt">처음 구현: 메시지 큐 + Inbox 테이블</span>
           <span class="opt opt--pick">사진 상태 컬럼을 작업 큐로, <code>SKIP LOCKED</code> 폴링</span>
         </div>
-        <p class="decision__why">당시 설정에서는 큐 바인딩이 빠지면 메시지가 <b>오류 없이 유실</b>됐습니다. 사진 상태는 이미 DB에 저장하고 있어서 메시지를 따로 발행할 필요가 없고, 오래 멈춘 작업은 대기 상태로 되돌려 다시 시도합니다. Inbox, DLQ, 브로커 설정이 모두 필요 없어졌습니다.</p>
+        <p class="decision__why">사진 상태는 이미 DB에 저장하고 있어 메시지를 따로 발행할 필요가 없었고, 모델 서버는 한 번에 한 건만 처리했습니다. 당시 설정에서는 큐 바인딩이 빠지면 메시지가 <b>오류 없이 유실</b>되기도 했습니다. Inbox, DLQ, 브로커 설정이 모두 필요 없어졌습니다.</p>
       </div>
       <div class="decision">
         <p class="decision__q"><span class="num">03</span>물품을 누구 소유로 둘까</p>
@@ -744,16 +946,16 @@
       <div class="decision">
         <p class="decision__q"><span class="num">04</span>여러 장을 어떻게 묶을까</p>
         <div class="options">
-          <span class="opt">첫 사진을 부모로 두는 자기참조 (AI의 첫 구현)</span>
+          <span class="opt">AI의 첫 구현: 첫 사진을 부모로 두는 자기참조</span>
           <span class="opt opt--pick">분석 세션 테이블 + 세션 상태는 사진 상태에서 계산</span>
         </div>
-        <p class="decision__why">자기참조는 부모 사진을 지우면 묶음이 사라지고, 목록을 조회할 때마다 "부모만" 조건을 넣어야 합니다. AI가 구현한 것을 되돌리고 세션이 소유 정보를 갖게 했습니다. 세션 상태는 사진 상태에서 계산합니다.</p>
+        <p class="decision__why">자기참조는 부모 사진을 지우면 묶음이 사라지고, 목록을 조회할 때마다 "부모만" 조건을 넣어야 합니다. AI가 구현한 것을 되돌리고 세션이 소유 정보를 갖게 했습니다. 세션 상태는 사진 상태에서 계산해 함께 저장합니다.</p>
       </div>
       <div class="decision">
         <p class="decision__q"><span class="num">05</span>분 단위 호출을 트랜잭션 안에 둘까</p>
         <div class="options">
           <span class="opt">트랜잭션 하나로 가져오기 → 분석 → 저장</span>
-          <span class="opt opt--pick">짧은 트랜잭션으로 쪼개고 느린 I/O는 밖에서</span>
+          <span class="opt opt--pick">짧은 트랜잭션으로 쪼개고 다운로드·모델 호출은 밖에서</span>
         </div>
         <p class="decision__why">긴 호출 동안 DB 커넥션을 잡고 있지 않게 했습니다. 모델 서버가 <b>바쁘다고 응답하면 실패로 처리하지 않고 다시 대기</b>시키고, 그 밖의 오류만 실패로 기록합니다. 푸시는 커밋한 뒤에 보내서, 푸시가 실패해도 분석 결과는 그대로 남습니다.</p>
       </div>
@@ -765,7 +967,7 @@
           <span class="opt">나눠서 요청: 한 번에 한 건이라 결국 순차 실행</span>
           <span class="opt opt--pick">넓은 개념 24개 + 우선순위·IoU로 중복 제거</span>
         </div>
-        <p class="decision__why">개념을 2층(사물 → 분류)으로 나누고 수를 줄여 추론 시간을 약 <b>1/4</b>로 줄였습니다. 그만큼 물품명이 덜 구체적이라, 사용자가 고칠 수 있게 했습니다.</p>
+        <p class="decision__why">요청을 나눠 보내자는 제 안은 AI에게 비용을 따져 보게 했고, 한 번에 한 건이라 순차 실행이 되어 오히려 느려져서 버렸습니다. 개념을 사물과 분류 두 층으로 나누고 수를 줄여 추론 시간을 약 <b>1/4</b>로 줄였습니다. 그만큼 물품명이 덜 구체적이라, 사용자가 고칠 수 있게 했습니다.</p>
       </div>
     </div>
   </div>
@@ -780,11 +982,11 @@
     <div class="title-block reveal">
       <p class="kicker">구조의 변화 · 1차 설계 → 현재</p>
       <h2 class="title" style="max-width:none">메시지 큐와 Inbox, 재처리 배치를 빼고<br><em>DB에 저장한 상태만으로 작업을 넘기게</em> 바꿨습니다.</h2>
-      <p class="lead" style="max-width:none">1차 설계는 메시지 큐로 분석 작업을 넘기고, 유실과 중복에 대비해 Inbox 테이블과 재처리 배치를 붙였습니다. 구현해 보니 당시 설정에서는 큐 바인딩이 빠지면 메시지가 오류 없이 유실됐습니다. 작업 상태는 어차피 사진 행에 저장하고 있어서, 배포 전에 그 상태 컬럼을 작업 큐로 쓰는 구조로 바꿨습니다.</p>
+      <p class="lead" style="max-width:none">1차 설계는 메시지 큐로 분석 작업을 넘기고, 받은 메시지의 중복과 처리 누락에 대비해 Inbox 테이블과 재처리 배치를 붙였습니다. 구현해 보니 당시 설정에서는 큐 바인딩이 빠지면 메시지가 Inbox에 닿기 전에 오류 없이 유실됐습니다. 작업 상태는 어차피 사진 행에 저장하고 있어서, 배포 전에 그 상태 컬럼을 작업 큐로 쓰는 구조로 바꿨습니다.</p>
     </div>
     <div class="grid grid-2 reveal">
       <div class="card">
-        <span class="label">1차 설계 · 메시지 큐 + Inbox <span class="muted">(빨간 점선 = 지금은 없는 부품)</span></span>
+        <span class="label">1차 설계 · 메시지 큐 + Inbox <span class="muted">· 빨간 점선은 지금은 뺀 구성</span></span>
         <div class="diagram">
           <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" style="--w:520px;--min-w:520px" role="img" aria-label="1차 설계: API 서버가 메시지 큐에 분석 작업을 발행하고, 분석 워커가 소비해 Inbox 테이블에 먼저 기록한 뒤 분석 서버를 호출한다. 재처리 API와 배치가 Inbox의 미처리 이벤트를 다시 실행한다">
             <defs>
@@ -816,7 +1018,7 @@
       <div class="card">
         <span class="label label--solve">현재 · 사진 상태 컬럼 = 작업 큐</span>
         <div class="diagram">
-          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" style="--w:520px;--min-w:520px" role="img" aria-label="현재 구조: API 서버는 사진 상태를 대기로 저장하고 바로 응답한다. 분석 워커가 5초마다 SKIP LOCKED로 대기 중인 사진을 가져가 분석 서버를 호출하고, 커밋 후 앱에 푸시를 보낸다. 오래 멈춘 작업은 워커가 대기로 되돌린다">
+          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" style="--w:520px;--min-w:520px" role="img" aria-label="현재 구조: API 서버는 사진 상태를 대기로 저장하고 바로 응답한다. 분석 워커가 주기적으로 SKIP LOCKED로 대기 중인 사진을 가져가 분석 서버를 호출하고, 커밋 후 앱에 푸시를 보낸다. 오래 멈춘 작업은 워커가 대기로 되돌린다">
             <defs>
               <marker id="arE2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#989ba2"/></marker>
             </defs>
@@ -845,7 +1047,7 @@
       <table class="ptable">
         <tr class="th"><td></td><th scope="col">1차 설계</th><th scope="col">현재</th></tr>
         <tr><th scope="row">유실 대비</th><td>받은 메시지를 Inbox 테이블에 먼저 기록한 뒤 ack</td><td>작업 상태가 처음부터 DB에 있어 메시지를 발행하는 구간이 없음</td></tr>
-        <tr><th scope="row">중복 대응</th><td>메시지 ID로 멱등 처리</td><td>행 잠금(<code>SKIP LOCKED</code>)으로 같은 작업을 두 워커가 동시에 가져가지 않음</td></tr>
+        <tr><th scope="row">중복 대응</th><td>메시지 ID로 멱등 처리</td><td><code>SKIP LOCKED</code>로 대기 행을 잠그고 처리 중으로 바꿔, 두 워커가 같은 작업을 동시에 가져가지 않음</td></tr>
         <tr><th scope="row">복구</th><td>재처리 API·배치가 미처리 이벤트를 다시 실행</td><td>워커가 오래 멈춘 작업을 대기 상태로 되돌림</td></tr>
         <tr><th scope="row">결과 알림</th><td>앱이 결과를 폴링</td><td>커밋이 끝난 뒤 푸시</td></tr>
       </table>
@@ -928,7 +1130,7 @@
         <!-- 워커 -->
         <rect class="bxA" x="240" y="336" width="320" height="120" rx="14"/>
         <text class="m mono" x="258" y="362">ADMIN SERVER · SPRING BOOT 2.6</text>
-        <text class="t" x="258" y="388">분석 워커 (5초 주기)</text>
+        <text class="t" x="258" y="388">분석 워커 · DB 폴링</text>
         <text class="s" x="258" y="412">트랜잭션은 짧게: 가져오기 · 완료 · 재대기</text>
         <text class="s" x="258" y="432">다운로드 · 분석 호출은 트랜잭션 밖</text>
         <path class="lnA" d="M330 334 V298" marker-end="url(#arA2)"/>
@@ -993,209 +1195,7 @@
         <div class="states">
           <span class="st st--a">분석 중</span><span class="st st--a">일부 완료</span><span class="st st--x">일부 실패</span><span class="st st--x">실패</span><span class="st st--ok">완료</span>
         </div>
-        <p class="note">세션 상태는 사진 상태에서 계산합니다. 세션 상태를 따로 저장해 맞추는 작업이 없습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     딥다이브 · 박스픽업 결제 웹훅과 환불 트랜잭션
-     ============================================================ -->
-<section id="payment" class="slide slide--dalock" data-title="딥다이브: 박스픽업 결제">
-  <header class="slide__head"><b><i class="dl-mark">다락</i>박스픽업 결제<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
-  <div class="slide__body">
-    <div class="title-block reveal">
-      <p class="kicker">딥다이브 · 박스픽업 결제 웹훅</p>
-      <h2 class="title" style="max-width:none">결제 알림(웹훅)의 <em>중복, 위조, 부분 실패</em>에 대비했습니다.</h2>
-      <p class="lead" style="max-width:none"><b>박스픽업</b>은 고객이 포장한 박스를 택배사가 집에서 가져가 계약한 창고 지점으로 옮겨 주는 서비스입니다(반대 방향도 있습니다). 박스 수만큼 먼저 결제하고, 결제가 확인되면 택배사에 수거를 자동 접수합니다. 백엔드 담당으로 <b>스키마·API·배치·어드민 관제까지 서버 전 구간</b>을 맡아 착수 한 달 만에 론칭했습니다(기획·QA·앱 화면·디자인은 각 담당자).</p>
-    </div>
-    <div class="flow flow--compact reveal">
-      <div class="flow__step"><b>앱에서 결제</b><span>박스 수만큼 선결제</span></div>
-      <div class="flow__step flow__step--hot"><b>결제 결과 알림 (웹훅)</b><span>결제사 → 우리 서버, 로그인 인증 없음</span></div>
-      <div class="flow__step"><b>결제사에 다시 조회</b><span>알림 내용을 그대로 믿지 않음</span></div>
-      <div class="flow__step"><b>결제 완료 처리</b><span>주문 상태 · 이력 저장 후 커밋</span></div>
-      <div class="flow__step"><b>택배 수거 접수</b><span>택배사 API 자동 호출</span></div>
-      <div class="flow__step flow__step--hot"><b>거절되면 자동 환불 요청</b><span>주소 검증 거부 등</span></div>
-    </div>
-    <div class="grid grid-3 reveal">
-      <div class="card">
-        <span class="label label--problem">실패 1 · 같은 알림이 두 번 온다</span>
-        <p>결제사는 응답을 못 받으면 같은 알림을 다시 보냅니다. 두 알림이 동시에 처리되면 이미 끝난 결제를 다시 처리하거나 취소할 수 있습니다.</p>
-        <p><b>→ 대응</b> 결제 행을 <code>SELECT … FOR UPDATE</code>로 잠가 한 번에 하나씩 처리하고, 이미 처리된 결제면 무시합니다. 잠그는 순서(결제 → 고객 → 포인트)를 하나로 고정해 교착을 막았습니다.</p>
-      </div>
-      <div class="card">
-        <span class="label label--problem">실패 2 · 가짜 알림이 온다</span>
-        <p>결제사가 호출하는 주소라 로그인 인증 없이 열려 있습니다. "내 주문번호 + 남의 결제번호"를 보내면 남의 결제가 취소되거나 내 주문이 공짜로 결제 완료될 수 있습니다.</p>
-        <p><b>→ 대응</b> 결제번호로 결제사에 직접 조회해 주문번호가 같은지 확인합니다. 다르면 <b>아무것도 취소하지 않고</b> 거절한 뒤 운영 채널에 알립니다.</p>
-      </div>
-      <div class="card card--accent">
-        <span class="label label--problem">실패 3 · 환불이 실패하면 전체가 롤백된다</span>
-        <p>택배사가 접수를 거부해 자동 환불하다 결제사 취소가 실패하면, 예외가 환불 서비스의 트랜잭션 경계를 빠져나오는 순간 바깥 트랜잭션까지 롤백 대상이 됩니다(바깥에서 잡아도 커밋 불가). "접수 거부" 기록까지 사라지고, 실패 응답을 받은 결제사가 다시 보내면 <b>환불을 두 번 요청</b>하게 될 수 있습니다.</p>
-        <p><b>→ 대응</b> 환불 서비스는 트랜잭션을 직접 열지 않고, 호출한 쪽 트랜잭션 안에서만 동작하게 했습니다. 실패하면 "환불 요청됨"으로 남겨 운영자가 확인합니다.</p>
-      </div>
-    </div>
-    <div class="card reveal">
-      <span class="label">실패 3 · 환불 서비스에 붙일 트랜잭션 전파 옵션을 하나씩 비교한 결과</span>
-      <table class="ptable">
-        <tr><th scope="row"><code>REQUIRED</code> (기본)</th><td>바깥 트랜잭션에 합류 → 롤백 규칙에 해당하는 예외가 이 경계를 빠져나오면 트랜잭션이 롤백 전용으로 표시됨. 호출한 쪽에서 잡아도 커밋할 수 없음</td><td class="x">✕</td></tr>
-        <tr><th scope="row"><code>MANDATORY</code></th><td>기존 트랜잭션에 합류(없으면 예외) → 합류한 뒤에는 REQUIRED와 같은 문제</td><td class="x">✕</td></tr>
-        <tr><th scope="row"><code>REQUIRES_NEW</code></th><td>새 트랜잭션에는 새 영속성 컨텍스트가 열려, 넘겨받은 엔티티의 변경이 그 안에서 감지되지 않음 → 당시 코드에서는 아무것도 저장하지 않는 트랜잭션이 됐고 커넥션만 하나 더 씀</td><td class="x">✕</td></tr>
-        <tr class="pick"><th scope="row">트랜잭션 선언 없음</th><td>경계는 호출한 쪽이 갖고, 예외 처리도 호출한 쪽이 경로별로 정함 (자동 환불은 기록 후 계속, 어드민 수동 환불은 전체 롤백)</td><td class="o">✓</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     딥다이브 · 지도 검색 API 성능 — 측정으로 가정 폐기
-     ============================================================ -->
-<section id="perf" class="slide slide--dalock" data-title="딥다이브: 지도 API 성능">
-  <header class="slide__head"><b><i class="dl-mark">다락</i>지도 검색 API<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
-  <div class="slide__body">
-    <div class="title-block reveal">
-      <p class="kicker">딥다이브 · 지도 검색 API 성능</p>
-      <h2 class="title" style="max-width:none">병목을 추측하지 않고, <em>다섯&nbsp;번 다시 측정해서</em> 찾았습니다.</h2>
-      <p class="lead" style="max-width:none">지도 화면은 서비스에서 가장 많이 열리는 화면인데, 지점 목록 API의 P95가 사내 기준(1초)을 넘었습니다. 인스턴스와 커넥션 풀은 그대로 두고 애플리케이션만 고쳐야 했습니다.</p>
-    </div>
-    <div class="split cols-6-5 reveal" style="align-items:stretch">
-      <div class="card">
-        <span class="label">k6 부하 테스트 · 같은 조건으로 변경마다 재측정 (P95)</span>
-        <ol class="bars">
-          <li><b>1차</b><span>변경 전</span><i style="--w:100%"></i><em>1.56s</em></li>
-          <li><b>2차</b><span>거리 계산을 JVM으로</span><i style="--w:90%"></i><em>1.40s</em></li>
-          <li><b>3차</b><span>거리 계산 제거</span><i style="--w:90%"></i><em>1.40s</em></li>
-          <li class="hit"><b>4차</b><span>쿼리 2회 → 1회 (LATERAL)</span><i style="--w:13.4%"></i><em>209ms</em></li>
-          <li class="hit"><b>5차</b><span>캐시 AOP 추가</span><i style="--w:11.5%"></i><em>180ms</em></li>
-        </ol>
-        <div class="finding" style="margin-top:4px"><b>측정해 보니 틀렸던 가정</b><span>거리 계산이 병목이라고 보고 두 번 고쳤지만 P95는 1.56초에서 1.40초로 조금 줄었을 뿐입니다. 목록 조회와 최저가 조회가 순서대로 두 번 나가고 있었고, 둘을 <em>한 쿼리로 합치자</em> 209ms로 내려갔습니다.</span></div>
-      </div>
-      <div class="stack" style="gap:10px">
-        <div class="finding"><b>LATERAL JOIN으로 두 쿼리를 하나로</b><span>지점마다 최저가 유닛 1건만 붙이는 단일 쿼리로 합쳐 <em>커넥션 점유 시간 절반</em>, 전송 행 95% 감소. JPQL 기반 QueryDSL로는 LATERAL을 쓸 수 없어 네이티브 쿼리로 작성했습니다.</span></div>
-        <div class="finding"><b>캐시는 어노테이션 한 줄로</b><span>도메인마다 캐시 메서드를 늘리는 대신 캐시 어노테이션과 AOP로 만들고, Redis가 죽으면 <em>자동으로 DB 조회로 폴백</em>해 쓰는 쪽이 장애를 신경 쓰지 않게 했습니다.</span></div>
-        <div class="finding"><b>조회 전용 검색 인덱스</b><span>지점 소개 글에서 24시간·주차·지상 여부 같은 속성을 뽑아 비정규화 테이블로 분리하고, 같은 추출 규칙을 코드에도 넣어 <em>새 지점이 생기면 자동 반영</em>되게 했습니다.</span></div>
-        <p class="note">측정은 개발 환경(20 VU, 60초)입니다. 표의 값은 요청 지연의 P95이고, 처리량 변화는 따로 성과로 세지 않았습니다. 배포 후에는 운영 로그로 P95 48ms를 따로 확인했습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     딥다이브 · 리플리카 라우팅 / 배송 추적 배치
-     ============================================================ -->
-<section id="infra" class="slide slide--dalock" data-title="딥다이브: 라우팅·배치">
-  <header class="slide__head"><b><i class="dl-mark">다락</i>인프라 · 배치<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
-  <div class="slide__body">
-    <div class="title-block reveal">
-      <p class="kicker">딥다이브 · 읽기 리플리카 라우팅과 배치</p>
-      <h2 class="title">리플리카에 연결하지 못하면 <em>읽기를 마스터로 넘기고</em>,<br>배치는 여러 인스턴스에서 <em>동시에 돌지 않게</em> 했습니다.</h2>
-    </div>
-    <div class="grid grid-2 reveal">
-      <div class="card">
-        <span class="label">읽기 리플리카 라우팅 · 메인 서버</span>
-        <h3>읽기 트랜잭션은 리플리카로, 연결하지 못하면 마스터로</h3>
-        <div class="flow flow--compact">
-          <div class="flow__step"><b>AOP</b><span>@Transactional의 readOnly를 트랜잭션보다 먼저 읽음</span></div>
-          <div class="flow__step"><b>라우팅 키</b><span>READ / WRITE를 스레드 컨텍스트에</span></div>
-          <div class="flow__step flow__step--accent"><b>Routing DataSource</b><span>건강한 리플리카에 라운드로빈</span></div>
-        </div>
-        <ul class="bullets">
-          <li>리플리카에서 커넥션을 얻지 못하면 그 리플리카를 바로 후보에서 빼고 마스터로 넘깁니다. 헬스 체커가 주기적으로 검사해 복구되면 다시 넣습니다.</li>
-          <li>설정 한 줄로 켜고 끌 수 있게 해 배포 위험을 줄였습니다.</li>
-          <li><b>함정:</b> 지연 커넥션 프록시를 함께 쓰던 구성에서 라우팅 키가 정해지기 전에 커넥션이 잡히는 경우가 있었습니다. 프록시를 빼고, 트랜잭션에 들어가는 시점의 readOnly 속성으로 커넥션이 정해지게 바꿨습니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="label">배송 추적 배치 · 어드민 서버</span>
-        <h3>외부 택배사 추적을 여러 인스턴스에서 안전하게</h3>
-        <div class="flow flow--compact">
-          <div class="flow__step"><b>분산 락</b><span>Redis 락(TTL)으로 한 대만 실행</span></div>
-          <div class="flow__step"><b>키셋 페이징</b><span>id 오름차순, <code>id &gt; lastId</code>로 청크를 자름</span></div>
-          <div class="flow__step flow__step--accent"><b>코루틴 병렬</b><span>세마포어로 동시 호출 수 제한</span></div>
-        </div>
-        <ul class="bullets">
-          <li>외부 크론이 여러 인스턴스를 호출해도 락이 유효한 동안에는 락을 얻은 한 대만 실행합니다. 락은 <code>finally</code>에서 풉니다.</li>
-          <li><b>함정:</b> 추적 중에 상태가 바뀌면 대상 집합이 줄어듭니다. offset 페이징은 그만큼 건너뛰므로 id 키셋으로 바꿨습니다.</li>
-          <li>실패는 건별로 격리합니다. 실패한 박스는 DLQ 테이블에 적재하고 배치 대상에서 빼서, 같은 오류로 외부 API를 반복해서 호출하지 않게 했습니다. 박스당 미처리 DLQ는 한 행만 두고, 운영자가 재처리하면 다시 대상으로 돌아옵니다.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     딥다이브 · JVM·컨테이너·태스크 메모리와 GC
-     ============================================================ -->
-<section id="ops" class="slide slide--dalock" data-title="딥다이브: JVM 메모리">
-  <header class="slide__head"><b><i class="dl-mark">다락</i>JVM 메모리 · GC<span class="dl-sub">Deep dive</span></b><span data-num></span></header>
-  <div class="slide__body">
-    <div class="title-block reveal">
-      <p class="kicker">딥다이브 · JVM 메모리와 GC</p>
-      <h2 class="title">JVM이 <em>서버 전체 메모리</em>를 기준으로 힙을 잡던 것을 찾아,<br><em>컨테이너에도 메모리 한도</em>를 걸었습니다.</h2>
-      <p class="lead" style="max-width:none">힙 비율을 조정하는 동안 메인 서버 개발 환경의 평일 메모리 사용률이 97.9%까지 올랐습니다. MaxRAM을 되돌리자 사용률이 내려갔고, 원인을 확인하려고 앱 없이 JVM만 띄운 진단 태스크로 JVM이 읽은 메모리와 최대 힙을 확인했습니다.</p>
-    </div>
-    <div class="grid grid-2 reveal">
-      <div class="card">
-        <span class="label">태스크 한도와 컨테이너 한도 · ECS on EC2</span>
-        <h3>JVM은 자기 컨테이너 cgroup의 한도만 읽었습니다</h3>
-        <div class="diagram" role="img" aria-label="진단 태스크 결과. 태스크에만 1,024MiB 한도를 걸면 컨테이너 cgroup에는 개별 한도가 없어 JVM이 서버 전체 3,845MiB를 메모리로 읽고, 기본 비율 25%로 최대 힙이 약 962MiB가 된다. 컨테이너에도 1,024MiB 한도를 걸면 JVM이 1,024MiB를 읽고 최대 힙은 256MiB가 된다">
-          <svg viewBox="0 0 560 206" xmlns="http://www.w3.org/2000/svg" style="--w:560px;--min-w:520px">
-            <style>
-              .jHost{fill:#f3f4f5;stroke:#c9ccd1;stroke-width:1.2}
-              .jTask{fill:#fff6db;stroke:#f5b301;stroke-width:1.3}
-              .jCtr{fill:#fff;stroke:#989ba2;stroke-width:1.3;stroke-dasharray:5 4}
-              .jCtrOk{fill:#fff;stroke:#111;stroke-width:1.6}
-              .jJvm{fill:#e6eeff;stroke:#2868ff;stroke-width:1.3}
-              .jHd{font-size:13px;font-weight:700;fill:#111}
-              .jLb{font-size:12px;fill:#6b6f78}
-              .jLbK{font-size:12px;font-weight:700;fill:#111}
-              .jLbB{font-size:12px;font-weight:700;fill:#c23e0a}
-              .jJt{font-size:13px;font-weight:700;fill:#2868ff;text-anchor:middle}
-              .jJs{font-size:12px;fill:#2868ff;text-anchor:middle}
-              .jTag{font-size:12px;font-weight:700;fill:#6b6f78}
-            </style>
-            <text class="jTag" x="0" y="13">태스크에만 한도</text>
-            <rect class="jHost" x="0" y="22" width="270" height="182" rx="12"/>
-            <text class="jHd" x="14" y="43">EC2 서버</text><text class="jLb" x="78" y="43">메모리 3,845MiB</text>
-            <rect class="jTask" x="12" y="54" width="246" height="140" rx="10"/>
-            <text class="jHd" x="26" y="75">태스크 cgroup</text><text class="jLbK" x="128" y="75">한도 1,024MiB</text>
-            <rect class="jCtr" x="24" y="86" width="222" height="98" rx="9"/>
-            <text class="jHd" x="38" y="107">컨테이너 cgroup</text><text class="jLbB" x="146" y="107">개별 한도 없음</text>
-            <rect class="jJvm" x="38" y="118" width="194" height="56" rx="9"/>
-            <text class="jJt" x="135" y="141">JVM이 읽은 메모리 3,845MiB</text>
-            <text class="jJs" x="135" y="161">최대 힙 약 962MiB</text>
-
-            <text class="jTag" x="290" y="13">컨테이너에도 한도</text>
-            <rect class="jHost" x="290" y="22" width="270" height="182" rx="12"/>
-            <text class="jHd" x="304" y="43">EC2 서버</text><text class="jLb" x="368" y="43">메모리 3,845MiB</text>
-            <rect class="jTask" x="302" y="54" width="246" height="140" rx="10"/>
-            <text class="jHd" x="316" y="75">태스크 cgroup</text><text class="jLbK" x="418" y="75">한도 1,024MiB</text>
-            <rect class="jCtrOk" x="314" y="86" width="222" height="98" rx="9"/>
-            <text class="jHd" x="328" y="107">컨테이너 cgroup</text><text class="jLbK" x="440" y="107">한도 1,024MiB</text>
-            <rect class="jJvm" x="328" y="118" width="194" height="56" rx="9"/>
-            <text class="jJt" x="425" y="141">JVM이 읽은 메모리 1,024MiB</text>
-            <text class="jJs" x="425" y="161">최대 힙 256MiB</text>
-          </svg>
-        </div>
-        <ul class="bullets">
-          <li>커널은 상위 cgroup에서 태스크 전체의 메모리 한도를 적용했습니다. 진단 JVM은 컨테이너 cgroup의 <code>memory.max</code>를 읽었고, 개별 한도가 없을 때 서버 전체 메모리를 기준으로 최대 힙을 계산했습니다. 컨테이너에도 같은 한도를 걸자 JVM이 읽는 메모리도 그 한도로 바뀌었습니다.</li>
-          <li><b>함정:</b> 힙 비율 옵션인 <code>MaxRAMPercentage</code>도 서버 전체 메모리를 기준으로 계산됩니다. 비율을 낮춰도 최대 힙이 태스크 한도에 가깝거나 넘는 크기로 잡혀서, 비율 조정만으로는 메모리 사용률이 내려가지 않았습니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="label">힙 예산과 GC 선택</span>
-        <h3>컨테이너 한도와 JVM 옵션을 따로 설정했습니다</h3>
-        <div class="flow flow--compact">
-          <div class="flow__step"><b>컨테이너 한도</b><span>태스크 정의에 명시</span></div>
-          <div class="flow__step"><b>MaxRAM 유지</b><span>힙 계산 기준 고정</span></div>
-          <div class="flow__step flow__step--accent"><b>G1 명시</b><span>기본 선택에 맡기지 않음</span></div>
-        </div>
-        <ul class="bullets">
-          <li><code>MaxRAM</code>과 GC 옵션은 그대로 둬서, 한도를 바꾸는 배포로 힙 크기와 GC가 함께 바뀌지 않게 했습니다. <code>MaxRAM</code>은 컨테이너 한도가 빠져도 최대 힙의 계산 기준을 유지합니다. 개발 서버는 <code>-Xlog:gc+init</code>으로 기동 로그에 JVM이 인식한 메모리를 남겨, 설정한 한도와 대조할 수 있게 했습니다.</li>
-          <li>메타스페이스·코드 캐시·스레드 스택 같은 힙 밖 메모리까지 더한 사용량이 한도에 닿고 커널이 메모리를 회수하지 못하면 JVM 프로세스가 종료될 수 있습니다. 그래서 힙 크기를 늘리기 전에는 NMT로 JVM의 네이티브 할당을 살피고, 컨테이너 사용량과 태스크 전체의 메모리 여유를 확인하기로 했습니다.</li>
-          <li><b>함정:</b> 당시 Corretto 17은 JVM이 읽은 메모리가 1,792MiB보다 작으면 서버급 머신으로 보지 않아, GC를 지정하지 않으면 Serial을 선택합니다. 같은 부하에서 관측한 최대 GC 정지 시간은 G1 18~46ms, Serial 102~217ms였고, 이 결과를 근거로 메인 서버는 G1을 명시했습니다.</li>
-        </ul>
-        <p class="note">Corretto 17.0.21 · AL2023 · cgroup v2 · ECS 에이전트 1.74.1 환경의 관측입니다. 그림의 최대 힙은 진단 태스크에서 기본 비율 25%로 잡힌 값입니다.</p>
+        <p class="note">세션 상태는 사진 상태로 계산하고, 집계 결과가 바뀌면 같은 트랜잭션에서 저장합니다.</p>
       </div>
     </div>
   </div>
@@ -1220,7 +1220,7 @@
       <div class="flow__step"><b>전체 테스트</b><span>통과를 확인한 뒤에만 완료</span></div>
       <div class="flow__step"><b>직접 커밋</b><span>업무 저장소는 제가 커밋·push</span></div>
     </div>
-    <div class="grid grid-3 reveal">
+    <div class="grid grid-2 reveal">
       <div class="card">
         <span class="label">숫자로 본 활용 · 2026.03 — 09</span>
         <h3>작업을 서브에이전트에 나눠 맡깁니다</h3>
@@ -1234,12 +1234,21 @@
       <div class="card">
         <span class="label">예시 · 디지털 인벤토리 1차</span>
         <h3>10개 작업 단위, 전체 테스트 588개 통과 후 인계</h3>
-        <p>설계 문서 두 편(메인 서버, 어드민 서버의 분석 워커)으로 서비스 간 계약을 먼저 고정하고, 단위별로 구현·리뷰한 뒤 전체 테스트가 통과한 상태로 넘겼습니다. 다른 사람의 물품을 복사할 수 있던 권한 우회(IDOR)도 리뷰 단계에서 잡았습니다.</p>
+        <p>메인 서버와 어드민 서버 분석 워커의 설계 문서 두 편으로 서비스 간 계약을 먼저 고정하고, 단위별로 구현·리뷰한 뒤 전체 테스트가 통과한 상태로 넘겼습니다. 다른 사람의 물품을 복사할 수 있던 IDOR 권한 우회도 리뷰 단계에서 잡았습니다.</p>
       </div>
       <div class="card">
         <span class="label">예시 · 특허 명세서 검증</span>
         <h3>청구항을 실제 코드와 한 줄씩 대조</h3>
-        <p>변리사가 쓴 명세서 초안의 청구항을 서버·앱 코드와 하나씩 맞춰 보고, 사실과 다른 곳을 찾아 변리사에게 회신했습니다. 수정본도 본문 전체를 다시 읽고 바뀐 곳을 기계적으로 검사했습니다. 명세서가 실제 구현과 다르면 나중에 문제가 될 수 있기 때문입니다.</p>
+        <p>변리사가 쓴 명세서 초안의 청구항을 서버·앱 코드와 하나씩 맞춰 보고, 사실과 다른 곳을 찾아 변리사에게 회신했습니다. 수정본도 본문 전체를 다시 읽고 바뀐 곳을 기계적으로 검사했습니다. AI가 쓴 "진보성" 같은 판단 표현은 모두 빼고 코드가 하는 일만 남겼습니다.</p>
+      </div>
+      <div class="card">
+        <span class="label">서비스 안의 LLM · 이미지 검사</span>
+        <h3>응답 형식을 강제하고 누락은 다시 확인합니다</h3>
+        <ul class="bullets">
+          <li>좌표를 정수 배열로 받도록 응답에 JSON 스키마를 지정했습니다. 소수점 때문에 파싱이 깨지던 문제가 없어졌습니다.</li>
+          <li>모델의 추론 토큰이 출력 한도를 같이 쓴다는 것을 확인했습니다. 출력 한도 때문에 JSON이 끊기는 사례가 있어, 정확도를 위해 추론은 켜 둔 채 한도를 높였습니다.</li>
+          <li>1차가 "없음"이면 2차로 다시 묻습니다. 그래도 남는 누락 가능성은 문서에 적어 뒀습니다.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1252,7 +1261,7 @@
   <header class="slide__head"><b>03 — AI engineering · geon-kit</b><span data-num></span></header>
   <div class="slide__body">
     <div class="title-block reveal">
-      <p class="kicker">AI 활용 02 · geon-kit (오픈소스)</p>
+      <p class="kicker">AI 활용 02 · 오픈소스 geon-kit</p>
       <h2 class="title">AI가 절차를 건너뛰지 못하게 <em>Claude Code의 명령과 훅으로 막았습니다.</em></h2>
       <p class="lead"><a href="https://github.com/KrongDev/ai-tools" target="_blank" rel="noopener"><b>geon-kit</b></a>은 Claude Code 플러그인입니다. 작업 하나를 설계 → 사용자 승인 → 계획 → 단위별 구현·독립 QA·조치 → 단위별 커밋 → 보고 순서로 진행합니다. 상태 변경, 횟수 세기, 커밋 가능 여부 판단은 모델의 기억에 맡기지 않고 <b>명령과 훅</b>이 처리합니다.</p>
     </div>
@@ -1271,54 +1280,15 @@
           <div class="flow__step flow__step--hot"><b>조치 최대 3회</b><span>안 되면 사람에게</span></div>
           <div class="flow__step"><b>커밋</b><span>명령만 가능</span></div>
         </div>
-        <p class="note">셸 해석기는 <code>&amp;&amp;</code>, <code>bash -c</code>, <code>$(…)</code>, heredoc, 감싼 명령 안에 숨은 커밋까지 찾고, 끝까지 해석하지 못하면 <b>통과시키지 않고 사용자에게 묻습니다</b>(fail-closed).</p>
+        <p class="note">셸 해석기는 <code>&amp;&amp;</code>, <code>bash -c</code>, <code>$(…)</code>, heredoc, 감싼 명령 안에 숨은 커밋까지 찾고, 끝까지 해석하지 못한 명령은 <b>통과시키지 않고 사용자에게 묻습니다</b>.</p>
       </div>
+      <div class="stack">
       <div class="stats">
         <div class="stat"><b>265</b><span>단위 테스트. Windows에서 모두 통과, macOS에서는 Windows 전용 2개를 뺀 263개 통과</span></div>
-        <div class="stat"><b>7</b><span>실제 Claude 세션을 돌리는 리허설 시나리오. 주문 흐름은 스킬 본문이 한 줄뿐일 때의 실패(RED)를 먼저 기록한 뒤 통과(GREEN)시킴</span></div>
+        <div class="stat"><b>7</b><span>실제 Claude 세션을 돌리는 리허설 시나리오. 주문 흐름은 스킬 본문이 한 줄뿐일 때 실패하는 것을 먼저 기록한 뒤 통과시킴</span></div>
         <div class="stat"><b>0</b><span>추가 Python 패키지. 표준 라이브러리만 써서 동작</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     AI ③ 제품 안의 AI
-     ============================================================ -->
-<section class="slide" data-title="AI: 서비스 안의 AI">
-  <header class="slide__head"><b>03 — AI engineering · In product</b><span data-num></span></header>
-  <div class="slide__body">
-    <div class="title-block reveal">
-      <p class="kicker">AI 활용 03 · 서비스 안의 AI</p>
-      <h2 class="title">AI가 쓴 코드도, 서비스에 넣은 AI의 응답도<br><em>틀릴 수 있다고 보고</em> 검증합니다.</h2>
-    </div>
-    <div class="grid grid-3 reveal">
-      <div class="card">
-        <span class="label">서비스 안의 LLM · 이미지 검사</span>
-        <h3>응답 형식을 강제하고 누락은 다시 확인합니다</h3>
-        <ul class="bullets">
-          <li>좌표를 정수 배열로 받도록 응답에 JSON 스키마를 지정했습니다. 소수점 때문에 파싱이 깨지던 문제가 없어졌습니다.</li>
-          <li>모델의 추론 토큰이 출력 한도를 같이 쓴다는 것을 확인했습니다. 출력 한도 때문에 JSON이 끊기는 사례가 있어, 정확도를 위해 추론은 켜 둔 채 한도를 높였습니다.</li>
-          <li>1차가 "없음"이면 2차로 다시 묻습니다. 그래도 남는 누락 가능성은 문서에 적어 뒀습니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="label">AI와 주고받은 판단</span>
-        <h3>AI가 구현한 것은 제가, 제 아이디어는 AI가 검토합니다</h3>
-        <ul class="bullets">
-          <li>여러 사진을 묶는 데 AI가 자기참조 구조를 구현했지만, 삭제·조회에서 생길 문제를 짚고 세션 테이블로 되돌렸습니다.</li>
-          <li>반대로 제 아이디어(분석 요청 나눠 보내기)는 AI에게 비용을 따지게 해, 순차 실행이 되어 더 느려진다는 것을 확인하고 버렸습니다.</li>
-          <li>특허 문서에서 AI가 쓴 "진보성" 같은 판단 표현을 모두 빼고, 코드가 하는 일만 남기게 했습니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="label">사고 → 규칙</span>
-        <h3>한 번 난 사고는 AI 규칙으로 남깁니다</h3>
-        <ul class="bullets">
-          <li>CI 컨테이너의 파일명 인코딩 때문에 한글 테스트 이름이 빌드를 깨뜨린 일이 있었습니다. 로컬(맥)에서는 통과해서 잡히지 않았습니다.</li>
-          <li>원인을 찾은 뒤 "테스트 이름은 영어로만" 규칙과 확인 명령을 AI 전역 규칙에 넣었고, 기존 테스트 이름도 정리했습니다.</li>
-          <li>geon-kit의 재발 방지 규칙도 같은 생각에서 나왔습니다.</li>
-        </ul>
+      <div class="card card--soft"><span class="label">사고 → 규칙</span><h3>한 번 난 사고는 AI 규칙으로 남깁니다</h3><p>CI 컨테이너의 파일명 인코딩 때문에 한글 테스트 이름이 빌드를 깨뜨린 일이 있었습니다. 맥 로컬 환경에서는 통과해서 잡히지 않았습니다. 원인을 찾은 뒤 "테스트 이름은 영어로만" 규칙과 확인 명령을 AI 전역 규칙에 넣고, 기존 테스트 이름도 정리했습니다. 위의 재발 방지 규칙도 같은 생각에서 나왔습니다.</p></div>
       </div>
     </div>
   </div>
@@ -1348,7 +1318,7 @@
       <div class="card">
         <span class="label">03 · 되돌림</span>
         <h3>되돌린 일은 원인별로 나눠 정리한다</h3>
-        <p>만들어 봐야 알 수 있던 것은 배포 전에 바로 버리고(MQ → DB 폴링), 먼저 물었으면 없었을 것(외부 API 제약, 엔티티 수명)은 착수 전 확인 항목으로 고정했습니다. 배포 후 되돌린 것은 사유를 마이그레이션 주석에 남겼습니다.</p>
+        <p>만들어 봐야 알 수 있던 것은 배포 전에 바로 버렸습니다. 메시지 큐를 DB 폴링으로 바꾼 일이 그랬습니다. 외부 API 제약과 엔티티 수명처럼 미리 물었으면 피할 수 있던 것은 착수 전 확인 항목으로 고정했습니다. 배포 후 되돌린 것은 사유를 마이그레이션 주석에 남겼습니다.</p>
       </div>
       <div class="card">
         <span class="label">04 · 공유 스키마</span>
@@ -1362,8 +1332,8 @@
       </div>
       <div class="card">
         <span class="label">06 · 협업</span>
-        <h3>코드보다 합의를 먼저 한다</h3>
-        <p>서버가 관리할 항목을 기획·프론트에 먼저 공유해 의견을 받고, 클라이언트에 영향이 가는 변경은 근거와 선택지를 붙여 요청했습니다. 배포 다음 날 고지 문구가 빠진 것을 제가 먼저 발견해 바로 보고한 적도 있습니다.</p>
+        <h3>클라이언트에 닿는 변경은 먼저 합의한다</h3>
+        <p>서버가 관리할 항목을 기획·프론트에 먼저 공유해 의견을 받고, 클라이언트에 영향이 가는 변경은 근거와 선택지를 붙여 요청했습니다. 배포 다음 날 고지 문구가 빠진 것을 발견해 보고한 적도 있습니다.</p>
       </div>
     </div>
   </div>
@@ -1387,18 +1357,18 @@
             <div><b>Language</b><span>Kotlin · Java · Python · TypeScript · JavaScript</span></div>
             <div><b>Backend</b><span>Spring Boot · Spring Data JPA · QueryDSL · Django REST Framework · Node.js · FastAPI</span></div>
             <div><b>Data</b><span>PostgreSQL · MySQL · Redis · RabbitMQ · MongoDB</span></div>
-            <div><b>Infra</b><span>AWS(ECS · CodeBuild · S3 · Lambda) · Docker · Kubernetes · GitHub Actions</span></div>
+            <div><b>Infra</b><span>AWS ECS · CodeBuild · S3 · Lambda · Docker · Kubernetes · GitHub Actions</span></div>
             <div><b>Observability</b><span>Sentry · Grafana · Datadog</span></div>
             <div><b>Frontend</b><span>React · Next.js · Vite · Tailwind CSS</span></div>
-            <div><b>AI</b><span>Claude Code(플러그인 · 훅 · 서브에이전트) · Gemini API · SAM 3</span></div>
+            <div><b>AI</b><span>Claude Code 플러그인·훅·서브에이전트 · Gemini API · SAM 3</span></div>
           </div>
         </div>
         <div class="card">
           <span class="label">Education · Certifications</span>
           <ul class="bullets">
-            <li>대구공업대학교 항공정비 전문학사 (2016.03 — 2018.02, GPA 3.65/4.5)</li>
-            <li>항해플러스 백엔드 5기 수료 (2024.08)</li>
-            <li>HackerRank Java(Basic) · SQL(Intermediate) · SQL(Basic) (2024.05)</li>
+            <li>대구공업대학교 항공정비 전문학사 · 2016.03 — 2018.02 · GPA 3.65/4.5</li>
+            <li>항해플러스 백엔드 5기 수료 · 2024.08</li>
+            <li>HackerRank Java Basic · SQL Intermediate · SQL Basic · 2024.05</li>
           </ul>
         </div>
       </div>
@@ -1411,13 +1381,13 @@
             <p class="row"><span class="tag">Python</span><span class="tag">Claude Code</span><a class="tag tag--accent" href="https://github.com/KrongDev/ai-tools" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
           <div class="project">
-            <h3>아케이드박스 (Arcade Box) <span class="muted small">· 개인 · 2026 · 구글 플레이 비공개 테스트 중</span></h3>
+            <h3>아케이드박스 <span class="muted small">· 개인 · 2026 · 구글 플레이 비공개 테스트 중</span></h3>
             <p>핀볼·지뢰찾기·벽돌깨기를 모은 픽셀 오락실 안드로이드 앱. 핀볼 물리 엔진을 직접 만들었습니다. 앱은 서버에서 서명된 웹 게임 묶음을 내려받아 WebView에서 실행합니다. 그래서 스토어 업데이트 없이 게임을 추가합니다. 클라이언트·게임 서버·배포 파이프라인까지 혼자 만들었습니다.</p>
             <p class="row"><span class="tag">React 19</span><span class="tag">Canvas 2D</span><span class="tag">Capacitor</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">GCP</span>
               <a class="tag tag--accent" href="https://arcade-api.geonbox.com/test" target="_blank" rel="noopener">테스트 참여 ↗</a></p>
           </div>
           <div class="project">
-            <h3>ShushPlace (Qurious) <span class="muted small">· Amazon Q Developer 해커톤</span></h3>
+            <h3>ShushPlace <span class="muted small">· Qurious · Amazon Q Developer 해커톤</span></h3>
             <p>조용한 장소를 찾는 지도 서비스. 대회 뒤 AWS 리소스를 반납해 지금은 코드와 발표 자료만 남아 있습니다.</p>
             <p class="row"><span class="tag">React</span><span class="tag">AWS Lambda</span><span class="tag">DynamoDB</span><span class="tag">Bedrock</span><span class="tag">Terraform</span>
               <a class="tag tag--accent" href="https://github.com/qurious-aws-hackathon/team22-aws-hackathon" target="_blank" rel="noopener">GitHub ↗</a>
