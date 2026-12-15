@@ -14,6 +14,10 @@ assets/js/deck.js     점 목차, 진행 막대, 키보드 이동
 .github/workflows/    main에 push하면 GitHub Pages로 배포
 ```
 
+## 검색 노출
+
+`index.html`과 `404.html`의 `<meta name="robots" content="noindex, …">`로 구글·네이버 검색 결과에 나오지 않게 한다. 링크로 공유했을 때의 미리보기(og·twitter 태그)는 그대로 나온다. `robots.txt`는 두지 않는다. 수집을 막으면 검색엔진이 noindex 태그를 읽지 못해 주소만 검색 결과에 남을 수 있다.
+
 ## 로컬에서 보기
 
 ```bash
