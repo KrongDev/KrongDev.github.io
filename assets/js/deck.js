@@ -170,7 +170,8 @@
   // 사용자가 세로 휠이나 터치로 직접 스크롤하면 진행 중이던 장 이동은 끝난 것으로 보고, 도착 뒤 재정렬도
   // 하지 않는다. 크기 변경 때 잡아 둔 장도 버리고 사용자가 멈춘 자리를 따른다. 휠·터치 스크롤은 브라우저가
   // 리스너와 따로 바로 시작하므로 여기서 재측정하지 않고, 멈출 때까지 relayout을 미룬다.
-  // 가로 휠이나 움직이지 않는 탭은 세로 위치를 바꾸지 않으므로 치지 않는다.
+  // 세로 성분이 없는 휠, 확대·축소(Ctrl+휠), 움직이지 않는 탭은 세로 위치를 바꾸지 않으므로 치지 않는다.
+  // 대각선 휠은 세로로도 움직이므로 친다.
   let userScrollAt = -1e9;
   function userScroll() {
     realign = false;
@@ -178,7 +179,7 @@
     if (pending) anchor = -1;
     userScrollAt = performance.now();
   }
-  window.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) userScroll(); }, { passive: true });
+  window.addEventListener('wheel', (e) => { if (e.deltaY !== 0 && !e.ctrlKey) userScroll(); }, { passive: true });
   window.addEventListener('touchmove', userScroll, { passive: true });
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
